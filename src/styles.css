@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Montserrat, Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --color-ink: #1f2a44;
+  --color-sand: #e8dcc8;
+  --color-sand-deep: #ddcfb6;
+  --color-gold: #c6a75e;
+  --color-paper: #fbf9f6;
+  --color-error: #932121;
+  --breakpoint-desk: 70rem;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-paper font-sans text-lg leading-relaxed text-ink antialiased max-md:text-base;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+body:has(.t2s-quote) .mobile-bar,
+body:has(form:focus-within) .mobile-bar {
+  display: none;
+}
+
+.slider-clip {
+  overflow: clip;
+  margin-block: -2.5rem;
+  padding-block: 2.5rem;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (min-width: 768px) {
+  .flip-inner {
+    min-height: 320px;
+  }
+}
+
+@keyframes hero-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-marquee {
+  width: max-content;
+  animation: hero-marquee 42s linear infinite;
+}
+
+.hero-marquee:hover {
+  animation-play-state: paused;
+}
+
+.t2s-error {
+  color: var(--color-error);
+}
+
+.hub-topics {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hub-topics::-webkit-scrollbar {
+  display: none;
+}
+
+.hub-topic {
+  display: inline-flex;
+  min-height: 2.75rem;
+  flex: 0 0 auto;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.55rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.hub-card-media,
+.hub-card-shade {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.hub-card:hover .hub-card-media,
+.hub-card:hover .hub-card-shade,
+.hub-card:focus-visible .hub-card-media,
+.hub-card:focus-visible .hub-card-shade {
+  opacity: 1;
+}
+
+.hub-card:hover,
+.hub-card:focus-visible {
+  color: #fff;
+}
+
+@media (min-width: 70rem) {
+  .hub-topics {
+    flex-wrap: wrap;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.15rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-in {
+  animation: fade-up 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) both;
+}
+
+.reveal.is-shown {
+  opacity: 1;
+}
+
+.t2s-form select.t2s-control {
+  appearance: none;
+  padding-right: 1.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' viewBox='0 0 12 8'%3E%3Cpath stroke='%231F2A44' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.4' d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+  background-position: right center;
+  background-repeat: no-repeat;
+  background-size: 12px 8px;
+}
+
+.t2s-form input[type="date"].t2s-control,
+.t2s-form input[type="month"].t2s-control {
+  color-scheme: light;
+}
+
+.t2s-form [aria-invalid="true"] {
+  outline: none;
+  border-bottom-color: var(--color-error);
+}
+
+[aria-invalid="true"]:not(.t2s-control) {
+  outline: 2px solid var(--color-error);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transition: none;
+  }
+
+  .hero-marquee {
+    animation: none;
+  }
+
+  .hero-marquee-dup {
+    display: none;
+  }
+
+  .reveal,
+  .reveal.is-in,
+  .reveal.is-shown {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .hub-card-media,
+  .hub-card-shade {
+    transition: none;
+  }
+}
