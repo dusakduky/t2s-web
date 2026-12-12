@@ -82,10 +82,6 @@ body:has(form:focus-within) .mobile-bar {
   animation: hero-marquee 42s linear infinite;
 }
 
-.hero-marquee:hover {
-  animation-play-state: paused;
-}
-
 .t2s-error {
   color: var(--color-error);
 }

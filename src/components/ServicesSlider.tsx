@@ -11,6 +11,10 @@ function visibleCount() {
   return 1;
 }
 
+function hasFineHover() {
+  return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
 export function ServicesSlider() {
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState<number | null>(null);
@@ -72,9 +76,16 @@ export function ServicesSlider() {
               <div key={service.href} className="w-[var(--slide)] shrink-0 px-1.5 md:px-2">
                 <div
                   className="w-full cursor-pointer [perspective:900px]"
-                  onMouseEnter={() => setFlipped(slide)}
-                  onMouseLeave={() => setFlipped(null)}
-                  onClick={() => setFlipped((current) => (current === slide ? null : slide))}
+                  onMouseEnter={() => {
+                    if (hasFineHover()) setFlipped(slide);
+                  }}
+                  onMouseLeave={() => {
+                    if (hasFineHover()) setFlipped(null);
+                  }}
+                  onClick={() => {
+                    if (hasFineHover()) return;
+                    setFlipped((current) => (current === slide ? null : slide));
+                  }}
                 >
                   <div className={`flip-inner ${flipped === slide ? "is-flipped" : ""}`}>
                     <div className="flip-face flex w-full flex-col items-start justify-between bg-sand p-5 text-ink md:p-6">
@@ -133,13 +144,15 @@ function ServiceIcon({ name }: { name: string }) {
   if (name.includes("family")) return <People className={common} />;
   if (name.includes("remote")) return <Pin className={common} />;
   if (name.includes("guardianship")) return <Shield className={common} />;
-  return <Plane className={common} />;
+  return <Suitcase className="size-11 text-ink" />;
 }
 
-function Plane({ className }: { className: string }) {
+function Suitcase({ className }: { className: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-      <path d="M3 12h8l7-6v12l-7-6H3z" strokeLinejoin="round" />
+      <path d="M9 7.2V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6v1.6" strokeLinecap="round" />
+      <rect x="5" y="7.2" width="14" height="12.3" rx="2" />
+      <path d="M5 12.5h14" />
     </svg>
   );
 }

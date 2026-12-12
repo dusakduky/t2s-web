@@ -27,35 +27,35 @@ const heroPhotos = [
     alt: "A student with a suitcase on a quiet Barcelona street",
     slot: "homepage-hero-1",
     tone: "sand" as const,
-    tilt: "origin-bottom -translate-y-1 -rotate-6",
+    offset: "-translate-y-6",
   },
   {
     src: "/images/student-home.jpg",
     alt: "A sunlit student room with a suitcase by the window",
     slot: "homepage-hero-2",
     tone: "navy" as const,
-    tilt: "origin-bottom translate-y-6 rotate-2",
+    offset: "translate-y-8",
   },
   {
     src: "/images/madrid-arrival.jpg",
     alt: "A student crossing a sunlit plaza in Madrid",
     slot: "homepage-hero-3",
     tone: "gold" as const,
-    tilt: "origin-bottom translate-y-1 rotate-6",
+    offset: "-translate-y-2",
   },
   {
     src: "/images/barcelona-apartment.jpg",
     alt: "A student unpacking in a sunlit Barcelona apartment",
     slot: "homepage-hero-4",
     tone: "sand" as const,
-    tilt: "origin-bottom translate-y-4 -rotate-3",
+    offset: "translate-y-6",
   },
   {
     src: "/images/madrid-campus.jpg",
     alt: "A student walking toward a Madrid campus courtyard",
     slot: "homepage-hero-5",
     tone: "navy" as const,
-    tilt: "origin-bottom -translate-y-1 rotate-4",
+    offset: "-translate-y-5",
   },
 ];
 
@@ -63,17 +63,17 @@ function HeroStrip() {
   const frames = [...heroPhotos, ...heroPhotos];
 
   return (
-    <div className="mt-16 overflow-hidden py-8">
-      <div className="hero-marquee flex items-start gap-3 sm:gap-5">
+    <div className="hero-marquee-wrap mt-16 overflow-hidden py-14 max-md:mt-8 max-md:py-8">
+      <div className="hero-marquee flex items-start gap-8 sm:gap-10 max-md:gap-6">
         {frames.map((photo, index) => {
           const copy = index >= heroPhotos.length;
           return (
             <div
               key={`${copy ? "dup-" : ""}${photo.slot}`}
-              className={`hero-marquee-item w-[calc((100vw-3.75rem)/3.5)] shrink-0 max-md:w-[78vw] ${photo.tilt} ${copy ? "hero-marquee-dup" : ""}`}
+              className={`hero-marquee-item w-[calc((100vw-8rem)/5.8)] shrink-0 max-md:w-[42vw] ${photo.offset} ${copy ? "hero-marquee-dup" : ""}`}
               aria-hidden={copy || undefined}
             >
-              <MediaSlot slot={photo.slot} ratio="4 / 3" tone={photo.tone} src={photo.src} alt={copy ? "" : photo.alt} />
+              <MediaSlot slot={photo.slot} ratio="9 / 16" tone={photo.tone} src={photo.src} alt={copy ? "" : photo.alt} />
             </div>
           );
         })}
@@ -108,7 +108,7 @@ export function HomePage() {
         <HeroStrip />
       </section>
 
-      <p className="bg-ink px-10 py-[22px] text-center text-sm leading-normal font-semibold tracking-[0.12em] text-sand uppercase max-desk:px-6 max-md:px-5">
+      <p className="bg-ink px-10 py-[22px] text-center text-sm leading-normal font-semibold tracking-[0.12em] text-white uppercase max-desk:px-6 max-md:px-5">
         {cityBand}
       </p>
 

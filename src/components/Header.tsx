@@ -99,13 +99,13 @@ export function Header() {
         closeMenus();
       }}
     >
-      <div className="mx-auto grid min-h-20 max-w-[1200px] grid-cols-[1fr_auto_1fr] items-center px-10 max-desk:flex max-desk:min-h-[68px] max-desk:px-6 max-md:gap-2 max-md:px-4">
+      <div className="mx-auto grid min-h-20 max-w-[1200px] grid-cols-[auto_1fr_auto] items-center px-10 max-desk:min-h-[72px] max-desk:grid-cols-[1fr_auto] max-desk:px-6 max-md:px-4">
         <a className="justify-self-start shrink-0 no-underline" href="/">
-          <img src="/logo.png" alt="T2S Premium" className="h-11 w-auto max-md:h-8" />
+          <img src="/logo.png" alt="T2S Premium" className="h-11 w-auto max-desk:h-12" />
         </a>
         <nav
           id="t2s-nav"
-          className={`flex items-center justify-center text-sm leading-snug font-semibold max-desk:absolute max-desk:inset-x-0 max-desk:top-full max-desk:m-0 max-desk:max-h-[calc(100dvh-68px)] max-desk:flex-col max-desk:items-stretch max-desk:overflow-auto max-desk:bg-ink max-desk:px-6 max-desk:pt-2 max-desk:pb-5 ${open ? "max-desk:flex" : "max-desk:hidden"}`}
+          className={`flex items-center justify-center text-sm leading-snug font-semibold max-desk:absolute max-desk:inset-x-0 max-desk:top-full max-desk:m-0 max-desk:max-h-[calc(100dvh-72px)] max-desk:flex-col max-desk:items-stretch max-desk:overflow-auto max-desk:bg-ink max-desk:px-6 max-desk:pt-2 max-desk:pb-5 ${open ? "max-desk:flex" : "max-desk:hidden"}`}
           aria-label="Main navigation"
         >
           <NavGroup
@@ -213,9 +213,9 @@ export function Header() {
           />
           <SimpleLink href="/about-us/" label="About Us" />
         </nav>
-        <div className="flex items-center justify-end gap-5 justify-self-end max-desk:ml-auto max-md:gap-2">
+        <div className="flex items-center justify-end justify-self-end gap-2.5">
           <a
-            className={`${btnGold} shrink-0 max-md:min-h-9 max-md:px-3 max-md:py-1.5 max-md:text-[13px] max-md:whitespace-nowrap`}
+            className={`${btnGold} shrink-0 max-desk:min-h-9 max-desk:px-3.5 max-desk:py-1.5 max-desk:text-[13px] max-desk:whitespace-nowrap`}
             href="/get-a-quote/"
           >
             Get a Quote
@@ -223,12 +223,13 @@ export function Header() {
           <button
             type="button"
             id="t2s-menu"
-            className="hidden min-h-12 items-center border-0 bg-transparent px-1 text-sm font-bold text-white max-desk:inline-flex max-md:px-2.5 max-md:text-[13px] max-md:whitespace-nowrap"
+            className="hidden size-10 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-transparent text-gold max-desk:inline-flex"
             aria-controls="t2s-nav"
             aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
             onClick={toggleMenu}
           >
-            {open ? "Close menu" : "Menu"}
+            {open ? <MenuCloseIcon /> : <HamburgerIcon />}
           </button>
         </div>
       </div>
@@ -321,6 +322,22 @@ function MobileItem({ href, label }: { href: string; label: string }) {
   );
 }
 
+function HamburgerIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M4 5.5h10M4 9h10M4 12.5h10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function MenuCloseIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M5 5l8 8M13 5l-8 8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function Caret() {
   return (
     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
@@ -332,10 +349,17 @@ function Caret() {
 function NavIcon({ href }: { href: string }) {
   const kind = iconKind(href);
   return (
-    <span className="mt-0.5 grid size-5 shrink-0 place-items-center text-gold max-desk:mt-0" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+    <span
+      className={`mt-0.5 grid shrink-0 place-items-center text-gold max-desk:mt-0 ${kind === "plane" ? "size-[22px]" : "size-5"}`}
+      aria-hidden="true"
+    >
+      <svg width={kind === "plane" ? 22 : 20} height={kind === "plane" ? 22 : 20} viewBox="0 0 24 24" fill="none">
         {kind === "plane" ? (
-          <path d="M3.5 12.5 21 4.5l-4.2 16.2-4.3-5.3-3.7 3.2.7-5.2-6-1.4Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+          <>
+            <path d="M9 7.2V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6v1.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <rect x="5" y="7.2" width="14" height="12.3" rx="2" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M5 12.5h14" stroke="currentColor" strokeWidth="1.6" />
+          </>
         ) : null}
         {kind === "home" ? (
           <path d="M4 11.2 12 4.5l8 6.7V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-8.8Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
