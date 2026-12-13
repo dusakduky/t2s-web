@@ -151,6 +151,26 @@ body:has(form:focus-within) .mobile-bar {
   }
 }
 
+.steps-rail {
+  position: relative;
+}
+
+.steps-rail::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgb(255 255 255 / 0.28);
+}
+
+@media (max-width: 767px) {
+  .steps-rail::before {
+    display: none;
+  }
+}
+
 .reveal {
   opacity: 0;
 }

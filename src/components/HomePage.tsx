@@ -12,6 +12,7 @@ import {
   reasons,
   steps,
   stepsIntro,
+  stepsLabel,
   whyIntro,
 } from "../content/home";
 import { applySeo } from "../lib/seo";
@@ -116,17 +117,30 @@ export function HomePage() {
 
       <PackagesSection />
 
-      <section className={section}>
+      <section className={`${section} bg-ink text-white`}>
         <div className={wrap}>
-          <h2 className={heading}>{stepsIntro}</h2>
-          <div className={grid}>
+          <p className="mb-6 flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.22em] text-white/55 uppercase">
+            <span className="size-1.5 shrink-0 bg-white/80" aria-hidden="true" />
+            {stepsLabel}
+          </p>
+          <h2 className="text-[clamp(40px,5vw,68px)] leading-[1.02] font-medium tracking-[-0.03em] text-white/45">
+            {stepsIntro.replace(/simple steps\.$/, "")}
+            <span className="text-white whitespace-nowrap">simple steps.</span>
+          </h2>
+          <div className="steps-rail mt-16 grid grid-cols-3 gap-x-14 max-md:mt-12 max-md:grid-cols-1 max-md:gap-y-10">
             {steps.map((step) => (
-              <article className={card} key={step.n}>
-                <h3 className="grid gap-2 text-xl leading-snug font-bold">
-                  <span className="font-serif text-[28px] leading-none font-medium text-gold">{step.n}</span>
+              <article className="relative" key={step.n}>
+                <span
+                  className="absolute top-[5px] left-0 size-2.5 -translate-y-1/2 rounded-full border border-white/55 bg-ink max-md:hidden"
+                  aria-hidden="true"
+                />
+                <p className="pt-12 text-[clamp(44px,4.6vw,64px)] leading-none font-medium tracking-[-0.04em] text-white/40 max-md:pt-0">
+                  {step.n}
+                </p>
+                <h3 className="mt-5 text-[clamp(26px,2.2vw,32px)] leading-none font-semibold tracking-[-0.02em] text-white">
                   {step.title}
                 </h3>
-                <p className="text-base leading-relaxed">{step.text}</p>
+                <p className="mt-3.5 max-w-[30ch] text-[15px] leading-relaxed text-white/55">{step.text}</p>
               </article>
             ))}
           </div>

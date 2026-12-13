@@ -111,6 +111,7 @@ export const packageActions = [
   { href: "/packages/#finder", label: "Find My Package", secondary: true },
 ] as const;
 
+export const stepsLabel = "How it works";
 export const stepsIntro = "Your move in three simple steps.";
 
 export const steps = [
