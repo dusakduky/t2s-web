@@ -82,6 +82,32 @@ body:has(form:focus-within) .mobile-bar {
   animation: hero-marquee 42s linear infinite;
 }
 
+@keyframes guardian-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes guardian-up {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+.guardian-col-down {
+  animation: guardian-down 46s linear infinite;
+}
+
+.guardian-col-up {
+  animation: guardian-up 46s linear infinite;
+}
+
 .t2s-error {
   color: var(--color-error);
 }
@@ -217,6 +243,16 @@ body:has(form:focus-within) .mobile-bar {
   }
 
   .hero-marquee-dup {
+    display: none;
+  }
+
+  .guardian-col-down,
+  .guardian-col-up {
+    animation: none;
+    transform: none;
+  }
+
+  .guardian-col-dup {
     display: none;
   }
 

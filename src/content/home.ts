@@ -150,7 +150,9 @@ export const destinations = [
     href: "/services/remote-relocation/",
     title: "Other Spanish cities",
     text: "Prepare your move with an online plan and written support.",
-    slot: null,
+    slot: "other-cities-card",
+    image: "/images/other-spanish-city.jpg",
+    alt: "A sunlit street of orange trees in another Spanish city",
   },
 ] as const;
 

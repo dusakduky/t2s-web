@@ -4,7 +4,6 @@ import {
   closer,
   destinations,
   destinationsIntro,
-  guardian,
   guides,
   hero,
   homeSeo,
@@ -18,45 +17,58 @@ import {
 import { applySeo } from "../lib/seo";
 import { actions, btnGhost, btnGhostLight, btnGold, btnNavy, card, cardLink, grid, heading, lede, section, wrap, wrapNarrow } from "../lib/ui";
 import { FaqSection } from "./FaqSection";
+import { GuardianSection } from "./GuardianSection";
 import { MediaSlot } from "./MediaSlot";
 import { PackagesSection } from "./PackagesSection";
 import { ServicesSlider } from "./ServicesSlider";
 
+const heroCard = "w-[calc((100vw-1rem)/1.5)] md:w-[calc((100vw-3.75rem)/4)]";
+
 const heroPhotos = [
   {
-    src: "/images/barcelona-street.jpg",
+    src: "/images/barcelona-street-wide.jpg",
     alt: "A student with a suitcase on a quiet Barcelona street",
     slot: "homepage-hero-1",
     tone: "sand" as const,
-    offset: "-translate-y-6",
   },
   {
-    src: "/images/student-home.jpg",
+    src: "/images/student-room-wide.jpg",
     alt: "A sunlit student room with a suitcase by the window",
     slot: "homepage-hero-2",
     tone: "navy" as const,
-    offset: "translate-y-8",
   },
   {
-    src: "/images/madrid-arrival.jpg",
-    alt: "A student crossing a sunlit plaza in Madrid",
+    src: "/images/story-window.jpg",
+    alt: "A tall sunlit window in a Barcelona student apartment",
+    slot: "homepage-hero-story-2",
+    tone: "sand" as const,
+  },
+  {
+    src: "/images/madrid-elegance.jpg",
+    alt: "A woman in a light coat on a sunlit Madrid street",
     slot: "homepage-hero-3",
     tone: "gold" as const,
-    offset: "-translate-y-2",
+    position: "center 32%",
   },
   {
-    src: "/images/barcelona-apartment.jpg",
+    src: "/images/story-arrival.jpg",
+    alt: "A student beside a suitcase at a Barcelona balcony",
+    slot: "homepage-hero-story-3",
+    tone: "navy" as const,
+    position: "center 40%",
+  },
+  {
+    src: "/images/barcelona-apartment-wide.jpg",
     alt: "A student unpacking in a sunlit Barcelona apartment",
     slot: "homepage-hero-4",
     tone: "sand" as const,
-    offset: "translate-y-6",
   },
   {
-    src: "/images/madrid-campus.jpg",
-    alt: "A student walking toward a Madrid campus courtyard",
+    src: "/images/park-guell.jpg",
+    alt: "A crowded path at Park Güell in Barcelona",
     slot: "homepage-hero-5",
     tone: "navy" as const,
-    offset: "-translate-y-5",
+    position: "center 42%",
   },
 ];
 
@@ -64,22 +76,73 @@ function HeroStrip() {
   const frames = [...heroPhotos, ...heroPhotos];
 
   return (
-    <div className="hero-marquee-wrap mt-16 overflow-hidden py-14 max-md:mt-8 max-md:py-8">
-      <div className="hero-marquee flex items-start gap-8 sm:gap-10 max-md:gap-6">
+    <div className="hero-marquee-wrap relative mt-16 overflow-hidden py-8 max-md:mt-8">
+      <div className="hero-marquee flex items-center gap-5 max-md:gap-4">
         {frames.map((photo, index) => {
           const copy = index >= heroPhotos.length;
           return (
             <div
               key={`${copy ? "dup-" : ""}${photo.slot}`}
-              className={`hero-marquee-item w-[calc((100vw-8rem)/5.8)] shrink-0 max-md:w-[42vw] ${photo.offset} ${copy ? "hero-marquee-dup" : ""}`}
+              className={`hero-marquee-item shrink-0 ${heroCard} ${copy ? "hero-marquee-dup" : ""}`}
               aria-hidden={copy || undefined}
             >
-              <MediaSlot slot={photo.slot} ratio="9 / 16" tone={photo.tone} src={photo.src} alt={copy ? "" : photo.alt} />
+              <MediaSlot
+                slot={photo.slot}
+                ratio="4 / 5"
+                tone={photo.tone}
+                src={photo.src}
+                alt={copy ? "" : photo.alt}
+                position={"position" in photo ? photo.position : undefined}
+              />
             </div>
           );
         })}
       </div>
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-linear-to-r from-paper to-transparent md:w-10" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-linear-to-l from-paper to-transparent md:w-10" />
     </div>
+  );
+}
+
+function Destinations() {
+  return (
+    <section className={`${section} bg-sand`} data-no-reveal>
+      <div className={wrap}>
+        <h2 className="mx-auto mb-8 max-w-[11em] text-center font-serif text-[clamp(32px,4vw,48px)] font-normal leading-[1.15]">
+          {destinationsIntro}
+        </h2>
+        <div className="grid grid-cols-1 items-stretch gap-3 desk:grid-cols-3 desk:gap-4">
+          {destinations.map((place, index) => (
+            <div
+              className={`desk:pb-48 ${index === 1 ? "desk:pt-40" : index === 2 ? "desk:pt-80" : ""}`}
+              key={place.href}
+            >
+              <article className={`${card} min-h-[70vh] items-center justify-between px-6 pt-8 pb-7 text-center desk:sticky desk:top-28`}>
+                <h3 className="text-xl leading-snug font-bold">
+                  <a className={cardLink} href={place.href}>
+                    {place.title}
+                  </a>
+                </h3>
+                {"image" in place && place.image ? (
+                  <img src={place.image} alt={place.alt} className="h-[36vh] w-[26vh] rounded-full object-cover" />
+                ) : (
+                  <div className="grid h-[36vh] w-[26vh] place-items-center rounded-full bg-sand text-ink" aria-hidden="true">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                      <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" strokeLinejoin="round" />
+                      <circle cx="12" cy="10" r="2.2" />
+                    </svg>
+                  </div>
+                )}
+                <p className="max-w-[28ch] text-base leading-relaxed">{place.text}</p>
+                <a className={`${btnNavy} mt-1`} href={place.href}>
+                  Explore
+                </a>
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -123,7 +186,7 @@ export function HomePage() {
             <span className="size-1.5 shrink-0 bg-white/80" aria-hidden="true" />
             {stepsLabel}
           </p>
-          <h2 className="text-[clamp(40px,5vw,68px)] leading-[1.02] font-medium tracking-[-0.03em] text-white/45">
+          <h2 className="text-[clamp(32px,4vw,48px)] leading-[1.15] font-medium tracking-[-0.03em] text-white/45">
             {stepsIntro.replace(/simple steps\.$/, "")}
             <span className="text-white whitespace-nowrap">simple steps.</span>
           </h2>
@@ -147,41 +210,9 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="pb-28 max-desk:pb-20 max-md:pb-16">
-        <div className={wrapNarrow}>
-          <h2 className={heading}>{guardian.title}</h2>
-          <p className={lede}>{guardian.text}</p>
-          <div className={actions}>
-            <a className={btnNavy} href={guardian.primary.href}>
-              {guardian.primary.label}
-            </a>
-            <a className={btnGhost} href={guardian.secondary.href}>
-              {guardian.secondary.label}
-            </a>
-          </div>
-        </div>
-      </section>
+      <GuardianSection />
 
-      <section className={section}>
-        <div className={wrap}>
-          <h2 className={heading}>{destinationsIntro}</h2>
-          <div className={grid}>
-            {destinations.map((place) => (
-              <article className={`${card} gap-4 px-3 pt-3 pb-6`} key={place.href}>
-                {place.slot ? (
-                  <MediaSlot slot={place.slot} ratio="3 / 2" src={"image" in place ? place.image : undefined} alt={"alt" in place ? place.alt : ""} />
-                ) : null}
-                <h3 className="px-3 text-xl leading-snug font-bold">
-                  <a className={cardLink} href={place.href}>
-                    {place.title}
-                  </a>
-                </h3>
-                <p className="px-3 text-base leading-relaxed">{place.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Destinations />
 
       <section className={`${section} bg-sand`}>
         <div className={wrapNarrow}>
