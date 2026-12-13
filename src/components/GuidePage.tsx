@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { Guide } from "../content/hub";
+import { formatGuideDate, type Guide } from "../content/hub";
 import { applySeo } from "../lib/seo";
 import { btnGhost, btnGold, card, cardLink, grid, section, wrap } from "../lib/ui";
 import { PageHero } from "./PageHero";
@@ -17,7 +17,9 @@ export function GuidePage({ guide }: { guide: Guide }) {
         </a>
       </nav>
       <PageHero label={guide.topics.map((topic) => topic.label).join(" · ")} title={guide.title} text={guide.intro} primary={guide.cta} />
-      <p className="-mt-8 mb-0 text-center text-sm">{guide.byline}</p>
+      <p className="-mt-8 mb-0 text-center text-sm">
+        <time dateTime={guide.published}>{formatGuideDate(guide.published)}</time>
+      </p>
       <section className={section}>
         <div className={wrap}>
           <div className={grid}>

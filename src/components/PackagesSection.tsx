@@ -23,7 +23,7 @@ export function PackagesSection() {
               >
                 <h3 className="m-0 font-serif text-[28px] leading-tight font-normal">
                   <a
-                    className={`no-underline hover:underline hover:underline-offset-[0.16em] ${featured ? "text-sand" : "text-ink"}`}
+                    className={`no-underline hover:underline hover:underline-offset-[0.16em] ${featured ? "text-white" : "text-ink"}`}
                     href={item.href}
                   >
                     {item.title}

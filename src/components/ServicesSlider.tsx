@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { services, servicesIntro } from "../content/home";
-import { heading, section, wrap } from "../lib/ui";
+import { heading, wrap } from "../lib/ui";
 
 const DESK = "(min-width: 1120px)";
 const TABLET = "(min-width: 768px)";
@@ -53,7 +53,7 @@ export function ServicesSlider() {
   const atEnd = index >= services.length - (typeof window === "undefined" ? 4 : visibleCount());
 
   return (
-    <section className={`${section} bg-paper`} data-no-reveal>
+    <section className="bg-paper pt-28 pb-16 max-desk:pt-20 max-desk:pb-12 max-md:pt-16 max-md:pb-10" data-no-reveal>
       <div className={wrap}>
         <h2
           ref={headingRef}
@@ -112,7 +112,7 @@ export function ServicesSlider() {
           </div>
         </div>
 
-        <div className={`${wrap} mt-10 flex items-center gap-3 md:mt-16`}>
+        <div className={`${wrap} mt-10 flex items-center justify-center gap-3 md:mt-16`}>
           <button
             type="button"
             className="grid size-11 place-items-center rounded-full border border-ink/20 bg-transparent text-ink transition hover:border-gold disabled:cursor-not-allowed disabled:opacity-35"

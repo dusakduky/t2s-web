@@ -22,7 +22,7 @@ export function FeeTable({ id, title, intro, rows, note, showPrices, periodHeads
   return (
     <div id={id}>
       <h2 className={`${heading} mx-auto max-w-[16ch] text-center`}>{title}</h2>
-      {intro ? <p className="mx-auto mb-8 max-w-[42rem] text-center text-lg leading-relaxed">{intro}</p> : null}
+      {intro ? <p className="mx-auto mb-8 max-w-[42rem] text-center text-base leading-relaxed">{intro}</p> : null}
 
       <div className="hidden overflow-hidden rounded-[20px] bg-white shadow-[0_18px_40px_rgba(31,42,68,0.07)] md:block">
         <table className="w-full border-collapse text-left">

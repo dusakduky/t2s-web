@@ -13,10 +13,13 @@ import {
   stepsIntro,
   stepsLabel,
   whyIntro,
+  whyLabel,
 } from "../content/home";
+import { featuredGuides } from "../content/hub";
 import { applySeo } from "../lib/seo";
-import { actions, btnGhost, btnGhostLight, btnGold, btnNavy, card, cardLink, grid, heading, lede, section, wrap, wrapNarrow } from "../lib/ui";
+import { actions, btnGhost, btnGhostLight, btnGold, btnNavy, card, cardLink, heading, lede, section, wrap } from "../lib/ui";
 import { FaqSection } from "./FaqSection";
+import { GuideCard } from "./GuideCard";
 import { GuardianSection } from "./GuardianSection";
 import { MediaSlot } from "./MediaSlot";
 import { PackagesSection } from "./PackagesSection";
@@ -114,7 +117,7 @@ function Destinations() {
         <div className="grid grid-cols-1 items-stretch gap-3 desk:grid-cols-3 desk:gap-4">
           {destinations.map((place, index) => (
             <div
-              className={`desk:pb-48 ${index === 1 ? "desk:pt-40" : index === 2 ? "desk:pt-80" : ""}`}
+              className={index === 1 ? "desk:pt-40" : index === 2 ? "desk:pt-80" : ""}
               key={place.href}
             >
               <article className={`${card} min-h-[70vh] items-center justify-between px-6 pt-8 pb-7 text-center desk:sticky desk:top-28`}>
@@ -182,8 +185,7 @@ export function HomePage() {
 
       <section className={`${section} bg-ink text-white`}>
         <div className={wrap}>
-          <p className="mb-6 flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.22em] text-white/55 uppercase">
-            <span className="size-1.5 shrink-0 bg-white/80" aria-hidden="true" />
+          <p className="mb-6 text-[11px] font-semibold tracking-[0.22em] text-white/55 uppercase">
             {stepsLabel}
           </p>
           <h2 className="text-[clamp(32px,4vw,48px)] leading-[1.15] font-medium tracking-[-0.03em] text-white/45">
@@ -214,26 +216,54 @@ export function HomePage() {
 
       <Destinations />
 
-      <section className={`${section} bg-sand`}>
-        <div className={wrapNarrow}>
-          <h2 className={heading}>{institutions.title}</h2>
-          <p className={lede}>{institutions.text}</p>
-          <div className={actions}>
-            <a className={btnNavy} href={institutions.href}>
-              {institutions.label}
-            </a>
+      <section className={section}>
+        <div className={wrap}>
+          <div className="grid grid-cols-2 items-center gap-x-16 gap-y-12 max-desk:grid-cols-1">
+            <div className="relative h-[640px] overflow-hidden rounded-[20px] max-desk:order-2 max-md:h-[460px]">
+              <img
+                src="/images/madrid-campus.jpg"
+                alt="A student walking across a sunlit university courtyard"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="max-w-[36rem] max-desk:order-1">
+              <h2 className="mb-7 font-serif text-[clamp(32px,4vw,48px)] font-normal leading-[1.15]">
+                Supporting educational
+                <br />
+                institutions.
+              </h2>
+              <p className={lede}>{institutions.text}</p>
+              <div className={actions}>
+                <a className={btnNavy} href={institutions.href}>
+                  {institutions.label}
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className={section}>
+      <section className={`${section} bg-ink text-white`}>
         <div className={wrap}>
-          <h2 className={heading}>{whyIntro}</h2>
-          <div className={grid}>
+          <p className="mb-6 text-[11px] font-semibold tracking-[0.22em] text-white/55 uppercase">{whyLabel}</p>
+          <h2 className="text-[clamp(32px,4vw,48px)] leading-[1.15] font-medium tracking-[-0.03em] text-white/45">
+            {whyIntro.replace(/T2S Premium\?$/, "")}
+            <span className="whitespace-nowrap text-white">T2S Premium?</span>
+          </h2>
+          <div className="steps-rail mt-16 grid grid-cols-3 gap-x-14 max-md:mt-12 max-md:grid-cols-1 max-md:gap-y-10">
             {reasons.map((reason) => (
-              <article className={card} key={reason.title}>
-                <h3 className="text-xl leading-snug font-bold">{reason.title}</h3>
-                <p className="text-base leading-relaxed">{reason.text}</p>
+              <article className="relative" key={reason.title}>
+                <span
+                  className="absolute top-[5px] left-0 size-2.5 -translate-y-1/2 rounded-full border border-white/55 bg-ink max-md:hidden"
+                  aria-hidden="true"
+                />
+                <div className="pt-12 text-white/40 max-md:pt-0" aria-hidden="true">
+                  <WhyIcon name={reason.icon} />
+                </div>
+                <h3 className="mt-5 text-[clamp(26px,2.2vw,32px)] leading-none font-semibold tracking-[-0.02em] text-white">
+                  {reason.title}
+                </h3>
+                <p className="mt-3.5 max-w-[30ch] text-[15px] leading-relaxed text-white/55">{reason.text}</p>
               </article>
             ))}
           </div>
@@ -242,18 +272,11 @@ export function HomePage() {
 
       <section className={`${section} bg-sand`} data-t2s-guides>
         <div className={wrap}>
-          <h2 className={heading}>{guides.title}</h2>
-          <p className={lede}>{guides.text}</p>
-          <div className={grid}>
-            {guides.items.map((guide) => (
-              <article className={`${card} border-transparent`} key={guide.href}>
-                <h3 className="text-xl leading-snug font-bold">
-                  <a className={cardLink} href={guide.href}>
-                    {guide.title}
-                  </a>
-                </h3>
-                <p className="text-base leading-relaxed">{guide.text}</p>
-              </article>
+          <h2 className={`${heading} max-w-[22ch] whitespace-pre-line`}>{guides.title}</h2>
+          <p className={`${lede} mb-12`}>{guides.text}</p>
+          <div className="grid grid-cols-3 gap-4 max-desk:grid-cols-2 max-md:grid-cols-1">
+            {featuredGuides.map((guide) => (
+              <GuideCard key={guide.slug} guide={guide} />
             ))}
           </div>
           <div className={actions}>
@@ -266,11 +289,19 @@ export function HomePage() {
 
       <FaqSection />
 
-      <section className={`${section} bg-ink text-white`}>
-        <div className={wrapNarrow}>
-          <h2 className={`${heading} text-white`}>{closer.title}</h2>
-          <p className="max-w-[38rem] text-lg">{closer.text}</p>
-          <div className={actions}>
+      <section className={`relative overflow-hidden ${section} bg-ink text-white`} data-no-reveal>
+        <img
+          src="/images/madrid-rooftops.jpg"
+          alt=""
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+        />
+        <div className="absolute inset-0 bg-ink/80" />
+        <div className="relative z-10 mx-auto max-w-[820px] px-10 text-center max-desk:px-6 max-md:px-5">
+          <h2 className="mx-auto mb-4 max-w-[16ch] font-serif text-[clamp(32px,4vw,48px)] leading-[1.15] font-normal">
+            {closer.title}
+          </h2>
+          <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed">{closer.text}</p>
+          <div className="flex flex-wrap justify-center gap-3">
             <a className={btnGold} href={closer.primary.href}>
               {closer.primary.label}
             </a>
@@ -281,5 +312,33 @@ export function HomePage() {
         </div>
       </section>
     </main>
+  );
+}
+
+function WhyIcon({ name }: { name: "people" | "layers" | "document" }) {
+  const className = "size-[clamp(44px,4.6vw,64px)]";
+  if (name === "people") {
+    return (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+        <circle cx="9" cy="9" r="2.2" />
+        <circle cx="16" cy="10" r="1.8" />
+        <path d="M4.5 18.5c.6-2.4 2.4-3.6 4.5-3.6s3.9 1.2 4.5 3.6M14 15c1.4-.2 2.8.4 3.6 2" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (name === "layers") {
+    return (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+        <path d="M4 8.2 12 4l8 4.2-8 4.2z" strokeLinejoin="round" />
+        <path d="M4 12.4 12 16.6 20 12.4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M4 16.6 12 20.8 20 16.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+      <path d="M7 3.5h7l4 4V20.5H7z" strokeLinejoin="round" />
+      <path d="M14 3.5V8h4.5M9 12h6M9 16h6" />
+    </svg>
   );
 }
