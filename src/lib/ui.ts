@@ -1,4 +1,4 @@
-export const wrap = "mx-auto w-full max-w-[1200px] px-10 max-desk:px-6 max-md:px-5";
+export const wrap = "mx-auto w-full max-w-[1400px] px-10 max-desk:px-6 max-md:px-5";
 export const wrapNarrow = "mx-auto w-full max-w-[820px] px-10 max-desk:px-6 max-md:px-5";
 export const wrapForm = "mx-auto w-full max-w-[1000px] px-10 max-desk:px-6 max-md:px-5";
 export const section = "py-28 max-desk:py-20 max-md:py-16";
