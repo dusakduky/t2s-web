@@ -85,9 +85,9 @@ export function HubPage({ search }: { search: string }) {
         <img
           src="/images/barcelona-city.jpg"
           alt=""
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
         />
-        <div className="absolute inset-0 bg-ink/80" />
+        <div className="absolute inset-0 bg-ink/65" />
         <div className="relative z-10 mx-auto max-w-[820px] px-10 text-center max-desk:px-6 max-md:px-5">
           <h2 className="mx-auto mb-4 max-w-[16ch] font-serif text-[clamp(32px,4vw,48px)] leading-[1.15] font-normal">
             {hubCopy.closerTitle}
