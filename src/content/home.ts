@@ -111,6 +111,7 @@ export const packageActions = [
   { href: "/packages/#finder", label: "Find My Package", secondary: true },
 ] as const;
 
+export const stepsLabel = "How it works";
 export const stepsIntro = "Your move in three simple steps.";
 
 export const steps = [
@@ -149,7 +150,9 @@ export const destinations = [
     href: "/services/remote-relocation/",
     title: "Other Spanish cities",
     text: "Prepare your move with an online plan and written support.",
-    slot: null,
+    slot: "other-cities-card",
+    image: "/images/other-spanish-city.jpg",
+    alt: "A sunlit street of orange trees in another Spanish city",
   },
 ] as const;
 
@@ -160,34 +163,18 @@ export const institutions = {
   label: "Become a Partner",
 } as const;
 
+export const whyLabel = "Why T2S Premium";
 export const whyIntro = "Why T2S Premium?";
 
 export const reasons = [
-  { title: "Local teams", text: "Work with people based in Barcelona and Madrid." },
-  { title: "Flexible support", text: "Choose a single service or a package for your move." },
-  { title: "A clear proposal", text: "See the scope and fee before you decide." },
+  { title: "Local teams", text: "Work with people based in Barcelona and Madrid.", icon: "people" },
+  { title: "Flexible support", text: "Choose a single service or a package for your move.", icon: "layers" },
+  { title: "A clear proposal", text: "See the scope and fee before you decide.", icon: "document" },
 ] as const;
 
 export const guides = {
-  title: "Your guide to studying and living in Spain.",
+  title: "Your guide to studying\nand living in Spain.",
   text: "Start with a practical guide to your first days, your paperwork or your housing search.",
-  items: [
-    {
-      href: "/student-hub/nie-vs-tie/",
-      title: "NIE vs TIE: What International Students Need to Know",
-      text: "Your university asks for an NIE. A friend says you need an appointment for a TIE. Before you book anything, check the exact wording of the request and the documents you already have.",
-    },
-    {
-      href: "/student-hub/student-accommodation-spain/",
-      title: "How to Find Student Accommodation in Spain Safely",
-      text: "You have found a bright room near campus and the advertiser wants a deposit today. Before paying, make sure you can answer three questions. Which room are you booking? Who can rent it to you? What happens if your plans change?",
-    },
-    {
-      href: "/student-hub/empadronamiento/",
-      title: "Empadronamiento Explained for International Students",
-      text: "Empadronamiento is the process of registering where you usually live on the local municipal register, the padrón. Your starting point is the town hall for your home address, even if your classes are in a different municipality.",
-    },
-  ],
   more: { href: "/student-hub/", label: "Explore the Student Hub" },
 } as const;
 

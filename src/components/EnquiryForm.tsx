@@ -47,7 +47,6 @@ function QuoteForm({ search }: { search: string }) {
   const [conflict, setConflict] = useState("");
 
   const outside = values.city === "other";
-  const remote = values.service === "remote" || values.service === "remote-city-set-up";
   const showCoverage = values.service === "guardian" && outside;
   const showTransfer = values.role === "Institution" || values.role === "Agency";
 
@@ -103,7 +102,6 @@ function QuoteForm({ search }: { search: string }) {
         name === "phone" ||
         name === "role" ||
         name === "city" ||
-        name === "service" ||
         (name === "other_city" && next.city === "other") ||
         name === "privacy",
       maxLength: name === "name" || name === "other_city" ? 100 : name === "email" ? 254 : name === "message" ? 1500 : undefined,

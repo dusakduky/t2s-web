@@ -4,8 +4,6 @@ import { applySeo } from "../lib/seo";
 import { btnGhost, btnGold, btnNavy, card, grid, section, wrap } from "../lib/ui";
 import { PageHero } from "./PageHero";
 
-type City = typeof barcelonaPage;
-
 export function BarcelonaPage() {
   return <CityPage page={barcelonaPage} />;
 }
@@ -14,7 +12,7 @@ export function MadridPage() {
   return <CityPage page={madridPage} />;
 }
 
-function CityPage({ page }: { page: City }) {
+function CityPage({ page }: { page: typeof barcelonaPage | typeof madridPage }) {
   useEffect(() => {
     applySeo(page.seo);
   }, [page.seo]);

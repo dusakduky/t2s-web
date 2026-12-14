@@ -13,7 +13,7 @@ export type Guide = {
   topicKeys: readonly string[];
   title: string;
   intro: string;
-  byline: string;
+  published: string;
   sections: readonly { title: string; text: string }[];
   sources: readonly GuideSource[];
   support: { href: string; label: string };
@@ -73,7 +73,7 @@ export const guides: readonly Guide[] = [
     title: "NIE vs TIE: What International Students Need to Know",
     intro:
       "Your university asks for an NIE. A friend says you need an appointment for a TIE. Before you book anything, check the exact wording of the request and the documents you already have.",
-    byline: "By T2S Premium",
+    published: "2026-12-13",
     sections: [
       {
         title: "Where do I find my NIE?",
@@ -123,7 +123,7 @@ export const guides: readonly Guide[] = [
     title: "How to Find Student Accommodation in Spain Safely",
     intro:
       "You have found a bright room near campus and the advertiser wants a deposit today. Before paying, make sure you can answer three questions. Which room are you booking? Who can rent it to you? What happens if your plans change?",
-    byline: "By T2S Premium",
+    published: "2026-12-08",
     sections: [
       {
         title: "Calculate the full cost",
@@ -169,7 +169,7 @@ export const guides: readonly Guide[] = [
     title: "Empadronamiento Explained for International Students",
     intro:
       "Empadronamiento is the process of registering where you usually live on the local municipal register, the padrón. Your starting point is the town hall for your home address, even if your classes are in a different municipality.",
-    byline: "By T2S Premium",
+    published: "2026-12-01",
     sections: [
       {
         title: "Start with your address",
@@ -219,7 +219,7 @@ export const guides: readonly Guide[] = [
     title: "Moving to Barcelona: Your Pre-Arrival Checklist",
     intro:
       "Plan two journeys before you fly to Barcelona. The first takes you from your arrival terminal to the person with your keys. The second takes you from your front door to your first class.",
-    byline: "By T2S Premium",
+    published: "2026-11-24",
     sections: [
       {
         title: "Check your arrival terminal",
@@ -263,7 +263,7 @@ export const guides: readonly Guide[] = [
     title: "Moving to Madrid: Your Pre-Arrival Checklist",
     intro:
       "Before you shortlist rooms in Madrid, ask your course coordinator where your classes will take place. A university can have several campuses. A room close to the admissions office could leave you with a long journey to lectures.",
-    byline: "By T2S Premium",
+    published: "2026-11-17",
     sections: [
       {
         title: "Mark your weekly destinations",
@@ -310,7 +310,7 @@ export const guides: readonly Guide[] = [
     title: "Academic Guardianship in Spain: A Guide for Parents",
     intro:
       "If your child will arrive in Spain before turning 18, start with the exact wording of the school’s request. A local emergency contact, an adult authorised to act for your child and a person providing daily supervision can have very different responsibilities.",
-    byline: "By T2S Premium",
+    published: "2026-11-10",
     sections: [
       {
         title: "Ask the school for its requirements",
@@ -353,4 +353,9 @@ export const featuredGuides = guides.slice(0, 3);
 
 export function guideBySlug(slug: string) {
   return guides.find((guide) => guide.slug === slug) ?? null;
+}
+
+export function formatGuideDate(iso: string) {
+  const [year, month, day] = iso.split("-");
+  return `${day}.${month}.${year}`;
 }

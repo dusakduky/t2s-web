@@ -99,7 +99,7 @@ export function Header() {
         closeMenus();
       }}
     >
-      <div className="mx-auto grid min-h-20 max-w-[1200px] grid-cols-[auto_1fr_auto] items-center px-10 max-desk:min-h-[72px] max-desk:grid-cols-[1fr_auto] max-desk:px-6 max-md:px-4">
+      <div className="mx-auto grid min-h-20 max-w-[1400px] grid-cols-[auto_1fr_auto] items-center px-10 max-desk:min-h-[72px] max-desk:grid-cols-[1fr_auto] max-desk:px-6 max-md:px-4">
         <a className="justify-self-start shrink-0 no-underline" href="/">
           <img src="/logo.png" alt="T2S Premium" className="h-11 w-auto max-desk:h-12" />
         </a>

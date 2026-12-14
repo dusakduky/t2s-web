@@ -1,10 +1,10 @@
-export const wrap = "mx-auto w-full max-w-[1200px] px-10 max-desk:px-6 max-md:px-5";
+export const wrap = "mx-auto w-full max-w-[1400px] px-10 max-desk:px-6 max-md:px-5";
 export const wrapNarrow = "mx-auto w-full max-w-[820px] px-10 max-desk:px-6 max-md:px-5";
 export const wrapForm = "mx-auto w-full max-w-[1000px] px-10 max-desk:px-6 max-md:px-5";
 export const section = "py-28 max-desk:py-20 max-md:py-16";
 export const heading =
   "mb-7 max-w-[16ch] font-serif text-[clamp(32px,4vw,48px)] font-normal leading-[1.15]";
-export const lede = "mt-5 max-w-[38rem] text-lg leading-relaxed";
+export const lede = "mt-5 max-w-[38rem] text-base leading-relaxed";
 export const grid = "grid grid-cols-3 gap-7 max-desk:grid-cols-2 max-md:grid-cols-1 max-md:gap-4";
 export const card =
   "flex flex-col gap-3.5 rounded-[20px] border border-ink/10 bg-white p-7 shadow-[0_18px_40px_rgba(31,42,68,0.07)]";

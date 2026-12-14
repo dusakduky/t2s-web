@@ -3,6 +3,7 @@
 @theme {
   --font-sans: Montserrat, Arial, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
+  --text-base: 0.9375rem;
   --color-ink: #1f2a44;
   --color-sand: #e8dcc8;
   --color-sand-deep: #ddcfb6;
@@ -18,7 +19,7 @@
   }
 
   body {
-    @apply bg-paper font-sans text-lg leading-relaxed text-ink antialiased max-md:text-base;
+    @apply bg-paper font-sans text-base leading-relaxed text-ink antialiased;
   }
 
   :focus-visible {
@@ -80,6 +81,32 @@ body:has(form:focus-within) .mobile-bar {
 .hero-marquee {
   width: max-content;
   animation: hero-marquee 42s linear infinite;
+}
+
+@keyframes guardian-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes guardian-up {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+.guardian-col-down {
+  animation: guardian-down 46s linear infinite;
+}
+
+.guardian-col-up {
+  animation: guardian-up 46s linear infinite;
 }
 
 .t2s-error {
@@ -151,6 +178,26 @@ body:has(form:focus-within) .mobile-bar {
   }
 }
 
+.steps-rail {
+  position: relative;
+}
+
+.steps-rail::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgb(255 255 255 / 0.28);
+}
+
+@media (max-width: 767px) {
+  .steps-rail::before {
+    display: none;
+  }
+}
+
 .reveal {
   opacity: 0;
 }
@@ -197,6 +244,16 @@ body:has(form:focus-within) .mobile-bar {
   }
 
   .hero-marquee-dup {
+    display: none;
+  }
+
+  .guardian-col-down,
+  .guardian-col-up {
+    animation: none;
+    transform: none;
+  }
+
+  .guardian-col-dup {
     display: none;
   }
 
