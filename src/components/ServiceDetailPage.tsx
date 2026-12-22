@@ -1,10 +1,11 @@
 import type { ServiceDetail } from "../content/services";
 import { applySeo } from "../lib/seo";
-import { btnGhostLight, btnGold, card, grid, section, wrap } from "../lib/ui";
+import { btnGhostLight, btnGold, section, wrap } from "../lib/ui";
 import { useEffect } from "react";
 import { FeeTable } from "./FeeTable";
 import { PackageHighlight } from "./PackageHighlight";
 import { PageHero } from "./PageHero";
+import { ServiceStepCards } from "./ServiceStepCards";
 
 export function ServiceDetailPage({ page }: { page: ServiceDetail }) {
   useEffect(() => {
@@ -26,14 +27,7 @@ export function ServiceDetailPage({ page }: { page: ServiceDetail }) {
 
       <section className={section}>
         <div className={wrap}>
-          <div className={grid}>
-            {page.sections.map((block) => (
-              <article className={card} key={block.title}>
-                <h2 className="text-xl leading-snug font-bold">{block.title}</h2>
-                <p className="text-base leading-relaxed">{block.text}</p>
-              </article>
-            ))}
-          </div>
+          <ServiceStepCards sections={page.sections} />
         </div>
       </section>
 

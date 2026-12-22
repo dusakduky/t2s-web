@@ -221,8 +221,8 @@ export function HomePage() {
           <div className="grid grid-cols-2 items-center gap-x-16 gap-y-12 max-desk:grid-cols-1">
             <div className="relative h-[640px] overflow-hidden rounded-[20px] max-desk:order-2 max-md:h-[460px]">
               <img
-                src="/images/madrid-campus.jpg"
-                alt="A student walking across a sunlit university courtyard"
+                src="/images/madrid-campus.jpg?v=2"
+                alt="A student and parent in a meeting at a student services desk"
                 className="h-full w-full object-cover"
               />
             </div>

@@ -21,6 +21,7 @@ export type PackageDetail = {
   label: string;
   title: string;
   intro?: string;
+  kicker?: string;
   price?: { kind: "price" | "note"; value: string };
   hero: Cta;
   secondary?: Cta;
@@ -268,6 +269,7 @@ export function packageDetail(slug: string, phase: Phase): PackageDetail | null 
         label: "Package",
         title: "Premium Relocation",
         intro: "Get help finding a room or residence, moving in and managing the practical details of your first month.",
+        kicker: "Most complete package",
         price: packagePrice(phase, "€1,490"),
         hero: { href: "/get-a-quote/?service=premium-relocation", label: "Request This Package" },
         secondary: { href: "/packages/", label: "Compare All Packages" },
@@ -306,6 +308,7 @@ export function packageDetail(slug: string, phase: Phase): PackageDetail | null 
           title: "Family First-Semester Support",
           intro:
             "For families who want practical help with the move and regular updates during the first semester, from 1 September to 31 December 2026.",
+          kicker: "Popular family choice",
           price: { kind: "price", value: "€2,090" },
           hero: { href: "/get-a-quote/?service=family-first-semester", label: "Request This Package" },
           secondary: { href: "/packages/", label: "Compare All Packages" },

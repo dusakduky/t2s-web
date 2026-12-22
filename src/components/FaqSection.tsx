@@ -2,7 +2,17 @@ import { useEffect, useRef, useState } from "react";
 import { closer, faqIntro, faqs } from "../content/home";
 import { btnNavy, heading, section, wrap } from "../lib/ui";
 
-export function FaqSection() {
+export type FaqItem = { q: string; a: string };
+
+export function FaqSection({
+  intro = faqIntro,
+  items = faqs,
+  cta = closer.primary,
+}: {
+  intro?: string;
+  items?: readonly FaqItem[];
+  cta?: { href: string; label: string };
+} = {}) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [leftVisible, setLeftVisible] = useState(false);
   const [rightVisible, setRightVisible] = useState(false);
@@ -51,10 +61,10 @@ export function FaqSection() {
               leftVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
             }`}
           >
-            <h2 className={`${heading} mb-0`}>{faqIntro}</h2>
+            <h2 className={`${heading} mb-0`}>{intro}</h2>
             <div className="flex items-center justify-start">
-              <a className={btnNavy} href={closer.primary.href}>
-                {closer.primary.label}
+              <a className={btnNavy} href={cta.href}>
+                {cta.label}
               </a>
             </div>
           </div>
@@ -65,7 +75,7 @@ export function FaqSection() {
               rightVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
             }`}
           >
-            {faqs.map((faq, index) => {
+            {items.map((faq, index) => {
               const isOpen = openIndex === index;
               const panelId = `t2s-faq-${index}`;
               return (

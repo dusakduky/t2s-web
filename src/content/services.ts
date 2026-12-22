@@ -4,7 +4,26 @@ import type { Seo } from "../lib/seo";
 
 export type Cta = { href: string; label: string; secondary?: boolean };
 export type FeeRow = { name: string; fee: string; href: string; aria: string };
-export type TextBlock = { title: string; text: string };
+export type StepIcon =
+  | "campus"
+  | "list"
+  | "home"
+  | "plane"
+  | "pin"
+  | "calendar"
+  | "docs"
+  | "people"
+  | "shield"
+  | "alert"
+  | "check";
+export type TextBlock = {
+  title: string;
+  text: string;
+  tag?: string;
+  icon?: StepIcon;
+  cta?: Cta;
+  featured?: boolean;
+};
 export type FeaturedPackage = {
   href: string;
   quoteHref: string;
@@ -87,7 +106,7 @@ export const servicesIndex = {
     { src: "/images/barcelona-city.jpg", alt: "Barcelona rooftops in late-day light", slot: "services-documents" },
     { src: "/images/student-home.jpg", alt: "A sunlit student room with a suitcase by the window", slot: "services-family" },
     { src: "/images/barcelona-street.jpg", alt: "A student with a suitcase on a quiet Barcelona street", slot: "services-remote" },
-    { src: "/images/madrid-campus.jpg", alt: "A student walking toward a Madrid campus courtyard", slot: "services-guardian" },
+    { src: "/images/madrid-campus.jpg", alt: "A student and parent in a meeting at a student services desk", slot: "services-guardian" },
   ],
   feesTitle: "What does each service cost?",
   feesIntro: [
@@ -168,14 +187,21 @@ export function relocationPage(phase: Phase): ServiceDetail {
       {
         title: "Before you travel",
         text: "Tell us your city, arrival date and whether your accommodation is ready. We’ll help you plan the steps between landing and settling into your new home.",
+        icon: "plane",
+        cta: { href: "/get-a-quote/?service=relocation", label: "Tell us your plans" },
       },
       {
         title: "On arrival",
         text: "Plan your airport transfer and key collection together. If you arrive late, at a weekend or need a supervised handover for a student under 18, tell us before you book.",
+        icon: "pin",
+        cta: { href: "#fees", label: "See arrival options" },
       },
       {
         title: "Your first week",
         text: "Choose help with everyday tasks, bank and insurance setup or an individual appointment. We’ll confirm what is included and what you’ll need to arrange yourself.",
+        icon: "calendar",
+        cta: { href: "/packages/", label: "Compare packages" },
+        featured: true,
       },
     ],
     fees: {
@@ -219,14 +245,22 @@ export function accommodationPage(phase: Phase): ServiceDetail {
       {
         title: "Start with your campus",
         text: "Tell us the address where you’ll attend classes, your monthly budget, move-in date and length of stay. We’ll use those details to narrow your search.",
+        icon: "campus",
+        cta: { href: "/get-a-quote/?service=housing", label: "Enter campus details" },
       },
       {
-        title: "Choose how much help you need",
+        title: "Choose your level of help",
         text: "If you’ve found a listing, request a review. For a room or residence, we’ll focus on suitable student options. A full apartment search includes application and move-in support for one rental contract.",
+        icon: "list",
+        cta: { href: "#fees", label: "Compare options" },
       },
       {
-        title: "Looking for a complete move?",
+        title: "Need a complete move?",
         text: completeMove,
+        tag: "Full service",
+        icon: "home",
+        cta: { href: "/packages/premium-relocation/", label: "Explore Premium" },
+        featured: true,
       },
     ],
     fees: {
@@ -265,14 +299,21 @@ export function documentsPage(phase: Phase): ServiceDetail {
       {
         title: "Which step are you on?",
         text: "Tell us whether you are preparing to travel, have already arrived or need help with a renewal. Share the name of the procedure and any deadline. Please leave personal documents out of the enquiry form.",
+        icon: "list",
+        cta: { href: "/get-a-quote/?service=documents", label: "Tell us your step" },
       },
       {
-        title: "Preparation or accompaniment?",
+        title: "Prep or accompaniment?",
         text: "We can help you organise the relevant papers. If you want someone to attend an appointment with you, select the accompaniment option and we’ll confirm availability.",
+        icon: "people",
+        cta: { href: "#fees", label: "Compare document fees" },
       },
       {
         title: "Academic documents",
         text: "If a school asks for recognition of previous studies, send us the exact wording of its request. We’ll confirm the service that fits. Appointment availability and official decisions remain with the authorities.",
+        icon: "docs",
+        cta: { href: "/homologation/", label: "Explore recognition" },
+        featured: true,
       },
     ],
     fees: {
@@ -314,28 +355,42 @@ export function familyPage(phase: Phase): ServiceDetail {
           {
             title: "Planning together",
             text: "We’ll help your family identify what is already arranged, what still needs attention and who will be in touch after arrival.",
+            icon: "people",
+            cta: { href: "/get-a-quote/?service=family", label: "Ask about family support" },
           },
           {
-            title: "During the first semester",
+            title: "The first semester",
             text: "Family First-Semester Support combines Premium Relocation with structured updates, two practical support appointments and priority response during the agreed period. We obtain the adult student’s permission before sharing updates.",
+            icon: "calendar",
+            cta: { href: "/packages/family-first-semester/", label: "See first-semester support" },
           },
           {
-            title: "Is your child under 18?",
+            title: "If your child is under 18",
             text: "If your school asks for a local guardian, tell us what it has requested. Academic guardianship is available separately in Barcelona and Madrid.",
+            icon: "shield",
+            cta: { href: "/services/academic-guardianship/", label: "Explore guardianship" },
+            featured: true,
           },
         ]
       : [
           {
             title: "Planning together",
             text: "We’ll help your family identify what is already arranged, what still needs attention and who will be in touch after arrival.",
+            icon: "people",
+            cta: { href: "/get-a-quote/?service=family", label: "Ask about family support" },
           },
           {
-            title: "Planning a future semester?",
+            title: "A future semester",
             text: "Tell us when your semester starts. We’ll confirm the available support, dates and fee for your intake.",
+            icon: "calendar",
+            cta: { href: "/get-a-quote/?service=family", label: "Ask about dates" },
           },
           {
-            title: "Is your child under 18?",
+            title: "If your child is under 18",
             text: "If your school asks for a local guardian, tell us what it has requested. Academic guardianship is available separately in Barcelona and Madrid.",
+            icon: "shield",
+            cta: { href: "/services/academic-guardianship/", label: "Explore guardianship" },
+            featured: true,
           },
         ],
     featured: now ? familyPackage : undefined,
@@ -368,14 +423,21 @@ export function remotePage(phase: Phase): ServiceDetail {
       {
         title: "Choose an area",
         text: "Share your campus address, budget and timetable. We’ll help you compare areas and think through the daily journey to class.",
+        icon: "campus",
+        cta: { href: "/get-a-quote/?service=remote", label: "Share your campus" },
       },
       {
         title: "Organise your paperwork",
         text: "Use your two consultations to discuss the practical steps ahead. Your written plan brings together housing priorities and the administrative tasks to check locally.",
+        icon: "docs",
+        cta: { href: "/packages/remote-city-set-up/", label: "See the remote package" },
       },
       {
         title: "What happens locally?",
         text: "You handle viewings, bookings and appointments in your destination. The remote package covers planning and written support. Local academic guardianship is available in Barcelona and Madrid only.",
+        icon: "pin",
+        cta: { href: "/get-a-quote/?service=remote", label: "Plan my remote move" },
+        featured: true,
       },
     ],
     featured: { ...remotePackage, price: price.value },
@@ -415,6 +477,8 @@ export function guardianshipPage(phase: Phase): ServiceDetail {
       ? {
           title: "How we confirm your fee",
           text: "We arrange cover for the full period your child remains a minor. We confirm the dates and complete fee before signing, based on the date of birth on the student’s passport. Please leave passport details out of this form.",
+          icon: "check" as const,
+          cta: { href: "/get-a-quote/?service=guardian", label: "Request a quote" },
         }
       : null;
   return {
@@ -429,7 +493,7 @@ export function guardianshipPage(phase: Phase): ServiceDetail {
     intro: "Professional local representation for international students under 18 in Barcelona and Madrid.",
     image: {
       src: "/images/madrid-campus.jpg",
-      alt: "A student walking toward a Madrid campus courtyard",
+      alt: "A student and parent in a meeting at a student services desk",
       slot: "guardian-hero",
     },
     hero: { href: "/get-a-quote/?service=guardian", label: "Request a Guardianship Quote" },
@@ -437,14 +501,21 @@ export function guardianshipPage(phase: Phase): ServiceDetail {
       {
         title: "What we arrange",
         text: "We coordinate one notarised guardianship letter for the contracted period and appoint a local guardian. The guardian represents the student before the relevant Spanish authorities within the agreed scope.",
+        icon: "shield",
+        cta: { href: "/get-a-quote/?service=guardian", label: "Request a quote" },
       },
       {
-        title: "When something urgent happens",
+        title: "If something is urgent",
         text: "Our service includes guardian attendance in urgent or emergency hospital cases, parent notification and practical coordination during urgent incidents.",
+        icon: "alert",
+        cta: { href: "/get-a-quote/?service=guardian", label: "Ask about coverage" },
       },
       {
-        title: "What stays with the family and school?",
+        title: "What stays with family",
         text: "Tutoring, mentoring, accommodation management and daily parental supervision fall outside the guardianship service.",
+        icon: "people",
+        cta: { href: "/services/family-support/", label: "Explore family support" },
+        featured: true,
       },
       ...(extraSection ? [extraSection] : []),
     ],
@@ -472,14 +543,21 @@ export function homologationPage(): ServiceDetail {
       {
         title: "Start with the request",
         text: "Copy the exact term used by the university or school into your enquiry. Include the level of study, country where you studied and the submission deadline. You can leave your certificates and personal identification documents out of the form.",
+        icon: "docs",
+        cta: { href: "/get-a-quote/?service=recognition", label: "Send the request wording" },
       },
       {
         title: "Choose the level of study",
         text: "Secondary school and university qualifications follow different routes. We’ll review your request and confirm the appropriate support and fee before you book.",
+        icon: "list",
+        cta: { href: "/get-a-quote/?service=recognition", label: "Ask which route fits" },
       },
       {
         title: "What happens next?",
         text: "We’ll confirm the work we can help with and the documents you may need to prepare. The relevant authority decides the outcome.",
+        icon: "check",
+        cta: { href: "/services/immigration-and-documents/", label: "Explore document services" },
+        featured: true,
       },
     ],
     closer: [

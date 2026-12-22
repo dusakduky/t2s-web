@@ -250,16 +250,23 @@ export const institutionsPage = {
     {
       title: "Student-paid referral",
       text: "Share our guide with admitted students. Students and families choose, book and pay T2S Premium directly.",
+      icon: "people" as const,
+      cta: { href: "/for-institutions/#partnership", label: "Start a referral" },
     },
     {
-      title: "Co-branded pre-arrival support",
+      title: "Co-branded pre-arrival",
       text: "Introduce our team through a shared guide, an online briefing or a welcome session tailored to your intake.",
+      icon: "docs" as const,
+      cta: { href: "/for-institutions/#partnership", label: "Discuss this model" },
     },
     {
-      title: "Institutional cohort programme",
+      title: "Institutional cohort",
       text: "Agree the group, delivery dates, responsibilities and reporting in advance. We quote for the agreed scope separately.",
+      icon: "campus" as const,
+      cta: { href: "/for-institutions/#partnership", label: "Request a quote" },
+      featured: true,
     },
-  ],
+  ] satisfies TextBlock[],
   help: {
     title: "What can we help with?",
     text: "Choose support with housing, arrival, paperwork and settling in. For students under 18, we can discuss academic guardianship in Barcelona and Madrid.",

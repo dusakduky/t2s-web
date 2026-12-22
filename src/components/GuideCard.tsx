@@ -1,6 +1,6 @@
 import { formatGuideDate, type Guide } from "../content/hub";
 
-const mediaBySlug: Record<string, { src: string; alt: string }> = {
+export const guideMedia: Record<string, { src: string; alt: string }> = {
   "nie-vs-tie": {
     src: "/images/barcelona-street.jpg",
     alt: "A student with a suitcase on a quiet Barcelona street",
@@ -11,7 +11,7 @@ const mediaBySlug: Record<string, { src: string; alt: string }> = {
   },
   empadronamiento: {
     src: "/images/madrid-campus.jpg",
-    alt: "A student walking toward a Madrid campus courtyard",
+    alt: "A student and parent in a meeting at a student services desk",
   },
   "moving-to-barcelona": {
     src: "/images/barcelona-city.jpg",
@@ -30,7 +30,7 @@ const mediaBySlug: Record<string, { src: string; alt: string }> = {
 export function GuideCard({ guide, hidden = false }: { guide: Guide; hidden?: boolean }) {
   const href = `/student-hub/${guide.slug}/`;
   const topic = guide.topics[0]?.label ?? "";
-  const media = mediaBySlug[guide.slug];
+  const media = guideMedia[guide.slug];
 
   return (
     <article

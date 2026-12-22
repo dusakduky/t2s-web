@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { featuredGuides, guides, hubCopy, hubSeo, hubTopicCards } from "../content/hub";
+import { guides, hubCopy, hubSeo, hubTopicCards } from "../content/hub";
 import { applySeo } from "../lib/seo";
 import { btnGold, heading, section, wrap } from "../lib/ui";
 import { GuideCard } from "./GuideCard";
@@ -68,15 +68,6 @@ export function HubPage({ search }: { search: string }) {
             {guides.map((guide) => (
               <GuideCard key={guide.slug} guide={guide} hidden={!visible.includes(guide)} />
             ))}
-          </div>
-
-          <div className="mt-20 max-desk:mt-14" data-featured>
-            <h2 className={heading}>{hubCopy.featured}</h2>
-            <div className="grid grid-cols-3 gap-4 max-desk:grid-cols-2 max-md:grid-cols-1">
-              {featuredGuides.map((guide) => (
-                <GuideCard key={guide.slug} guide={guide} />
-              ))}
-            </div>
           </div>
         </div>
       </section>

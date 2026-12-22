@@ -1,40 +1,62 @@
 import { useEffect } from "react";
-import { formatGuideDate, type Guide } from "../content/hub";
+import { formatGuideDate, guideBySlug, type Guide } from "../content/hub";
 import { applySeo } from "../lib/seo";
-import { btnGhost, btnGold, card, cardLink, grid, section, wrap } from "../lib/ui";
-import { PageHero } from "./PageHero";
+import { btnGhost, btnGold, heading, section, wrap, wrapNarrow } from "../lib/ui";
+import { GuideCard, guideMedia } from "./GuideCard";
 
 export function GuidePage({ guide }: { guide: Guide }) {
   useEffect(() => {
     applySeo(guide.seo);
   }, [guide.seo]);
 
+  const media = guideMedia[guide.slug];
+  const topic = guide.topics.map((item) => item.label).join(" · ");
+
   return (
     <main id="t2s-content" tabIndex={-1}>
-      <nav className="bg-paper px-6 pt-24 text-center max-md:pt-16" aria-label="Breadcrumb">
-        <a className="text-sm font-bold tracking-[0.18em] text-ink uppercase no-underline hover:underline" href="/student-hub/">
-          Student Hub
-        </a>
-      </nav>
-      <PageHero label={guide.topics.map((topic) => topic.label).join(" · ")} title={guide.title} text={guide.intro} primary={guide.cta} />
-      <p className="-mt-8 mb-0 text-center text-sm">
-        <time dateTime={guide.published}>{formatGuideDate(guide.published)}</time>
-      </p>
-      <section className={section}>
-        <div className={wrap}>
-          <div className={grid}>
-            {guide.sections.map((block) => (
-              <article className={card} key={block.title}>
-                <h2 className="text-xl leading-snug font-bold">{block.title}</h2>
-                <p className="text-base leading-relaxed">{block.text}</p>
-              </article>
+      <article>
+        <header className="bg-ink text-white">
+          <div className={`${wrap} grid min-h-[640px] grid-cols-2 items-stretch gap-x-16 py-16 max-desk:min-h-0 max-desk:grid-cols-1 max-desk:gap-y-10 max-desk:py-12 max-md:py-10`}>
+            <div className="flex min-h-[520px] flex-col max-desk:min-h-0">
+              <div>
+                <a className="text-[12px] font-bold tracking-[0.18em] text-white/70 uppercase no-underline hover:text-white" href="/student-hub/">
+                  Student Hub
+                </a>
+                <p className="mt-3 mb-0 text-[12px] font-bold tracking-[0.18em] text-gold uppercase">{topic}</p>
+              </div>
+              <h1 className="mt-8 max-w-[14ch] font-serif text-[clamp(36px,5vw,64px)] leading-[1.05] font-normal">
+                {guide.title}
+              </h1>
+              <div className="mt-auto max-w-md pt-10 max-desk:mt-8 max-desk:pt-0">
+                <p className="m-0 text-base leading-relaxed text-white/75">{guide.intro}</p>
+                <p className="mt-4 mb-0 text-sm text-white/45">
+                  <time dateTime={guide.published}>{formatGuideDate(guide.published)}</time>
+                </p>
+              </div>
+            </div>
+            {media ? (
+              <div className="relative min-h-[520px] overflow-hidden rounded-[20px] max-desk:min-h-[420px] max-md:min-h-[280px]">
+                <img src={media.src} alt={media.alt} className="absolute inset-0 h-full w-full object-cover" />
+              </div>
+            ) : null}
+          </div>
+        </header>
+
+        <section className={section}>
+          <div className={wrapNarrow}>
+            {guide.sections.map((block, index) => (
+              <section className={index === 0 ? "" : "mt-12 border-t border-ink/10 pt-12"} key={block.title}>
+                <h2 className="mb-4 font-serif text-[clamp(26px,3vw,34px)] leading-[1.15] font-normal">{block.title}</h2>
+                <p className="m-0 text-base leading-relaxed">{block.text}</p>
+              </section>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      </article>
+
       <section className={`${section} bg-sand`}>
-        <div className={wrap}>
-          <h2 className="mb-6 font-serif text-[clamp(32px,4vw,48px)] leading-[1.15] font-normal">Official sources</h2>
+        <div className={wrapNarrow}>
+          <h2 className={heading}>Official sources</h2>
           <ul className="grid list-none gap-3 p-0">
             {guide.sources.map((source) => (
               <li key={source.href}>
@@ -54,19 +76,16 @@ export function GuidePage({ guide }: { guide: Guide }) {
           </div>
         </div>
       </section>
+
       <section className={section}>
         <div className={wrap}>
           <h2 className="mb-8 font-serif text-[clamp(32px,4vw,48px)] leading-[1.15] font-normal">Related guides</h2>
-          <div className={grid}>
-            {guide.related.map((item) => (
-              <article className={card} key={item.href}>
-                <h3 className="m-0 font-serif text-[28px] leading-tight font-normal">
-                  <a className={cardLink} href={item.href}>
-                    {item.title}
-                  </a>
-                </h3>
-              </article>
-            ))}
+          <div className="grid grid-cols-3 gap-4 max-desk:grid-cols-2 max-md:grid-cols-1">
+            {guide.related.map((item) => {
+              const slug = item.href.replace("/student-hub/", "").replace(/\/$/, "");
+              const related = guideBySlug(slug);
+              return related ? <GuideCard key={related.slug} guide={related} /> : null;
+            })}
           </div>
         </div>
       </section>
