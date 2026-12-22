@@ -47,7 +47,13 @@ export type ServiceDetail = {
   label: string;
   title: string;
   intro: string;
-  image?: { src: string; alt: string; slot: string };
+  image?: {
+    src: string;
+    alt: string;
+    slot: string;
+    ratio?: "4 / 3" | "3 / 2" | "4 / 5" | "9 / 16" | "1 / 1" | "16 / 9";
+    position?: string;
+  };
   hero: Cta;
   sections: readonly TextBlock[];
   featured?: FeaturedPackage;
@@ -101,12 +107,12 @@ export const servicesIndex = {
     text: item.text,
   })),
   cardMedia: [
-    { src: "/images/madrid-arrival.jpg", alt: "A student crossing a sunlit plaza in Madrid", slot: "services-relocation" },
-    { src: "/images/barcelona-apartment.jpg", alt: "A student unpacking in a sunlit Barcelona apartment", slot: "services-housing" },
-    { src: "/images/barcelona-city.jpg", alt: "Barcelona rooftops in late-day light", slot: "services-documents" },
-    { src: "/images/student-home.jpg", alt: "A sunlit student room with a suitcase by the window", slot: "services-family" },
-    { src: "/images/barcelona-street.jpg", alt: "A student with a suitcase on a quiet Barcelona street", slot: "services-remote" },
-    { src: "/images/madrid-campus.jpg", alt: "A student and parent in a meeting at a student services desk", slot: "services-guardian" },
+    { src: "/images/service-relocation.jpg", alt: "A student arriving at the airport and meeting local support beside a taxi", slot: "services-relocation", position: "48% 42%" },
+    { src: "/images/service-accommodation.jpg", alt: "Two students looking at accommodation options on a laptop in a bright apartment", slot: "services-housing", position: "82% 42%" },
+    { src: "/images/service-immigration.jpg", alt: "Two students reviewing documents and a passport at an outdoor cafe", slot: "services-documents", position: "50% 38%" },
+    { src: "/images/service-family-support.jpg", alt: "A student with her parents and a local adviser looking at a map in a Spanish square", slot: "services-family", position: "50% 42%" },
+    { src: "/images/service-remote.jpg", alt: "A student planning her move on a tablet while waiting at a Spanish train station", slot: "services-remote", position: "72% 40%" },
+    { src: "/images/service-guardianship.jpg", alt: "A group of students talking with a local guide on a historic Spanish street", slot: "services-guardian", position: "52% 62%" },
   ],
   feesTitle: "What does each service cost?",
   feesIntro: [
@@ -178,9 +184,11 @@ export function relocationPage(phase: Phase): ServiceDetail {
     title: "Student Relocation Services in Spain",
     intro: "Everything you need to prepare, arrive and settle into your new life in Spain.",
     image: {
-      src: "/images/madrid-arrival.jpg",
-      alt: "A student crossing a sunlit plaza in Madrid",
+      src: "/images/service-relocation.jpg",
+      alt: "A student arriving at the airport and meeting local support beside a taxi",
       slot: "relocation-hero",
+      ratio: "16 / 9",
+      position: "center 42%",
     },
     hero: { href: "/get-a-quote/?service=relocation", label: "Get My Relocation Quote" },
     sections: [
@@ -236,9 +244,10 @@ export function accommodationPage(phase: Phase): ServiceDetail {
     title: "Find Your Student Home in Spain",
     intro: "Personalised accommodation support in Barcelona and Madrid.",
     image: {
-      src: "/images/barcelona-apartment.jpg",
-      alt: "A student unpacking in a sunlit Barcelona apartment",
+      src: "/images/service-accommodation.jpg",
+      alt: "Two students looking at accommodation options on a laptop in a bright apartment",
       slot: "housing-hero",
+      ratio: "16 / 9",
     },
     hero: { href: "/get-a-quote/?service=housing", label: "Get Accommodation Support" },
     sections: [
@@ -290,9 +299,10 @@ export function documentsPage(phase: Phase): ServiceDetail {
     title: "Student Immigration and Administrative Support in Spain",
     intro: "Expert guidance for the paperwork behind your move.",
     image: {
-      src: "/images/barcelona-city.jpg",
-      alt: "Barcelona rooftops in late-day light",
+      src: "/images/service-immigration.jpg",
+      alt: "Two students reviewing documents and a passport at an outdoor cafe",
       slot: "documents-hero",
+      ratio: "16 / 9",
     },
     hero: { href: "/get-a-quote/?service=documents", label: "Get Help With My Documents" },
     sections: [
@@ -345,9 +355,10 @@ export function familyPage(phase: Phase): ServiceDetail {
     title: "Family Support for Students in Spain",
     intro: "Agree how your family will stay informed as your student settles in.",
     image: {
-      src: "/images/student-home.jpg",
-      alt: "A sunlit student room with a suitcase by the window",
+      src: "/images/service-family-support.jpg",
+      alt: "A student with her parents and a local adviser looking at a map in a Spanish square",
       slot: "family-hero",
+      ratio: "16 / 9",
     },
     hero: { href: "/get-a-quote/?service=family", label: "Ask About Family Support" },
     sections: now
@@ -414,9 +425,10 @@ export function remotePage(phase: Phase): ServiceDetail {
     title: "Remote Relocation Support Across Spain",
     intro: "Prepare for a move beyond Barcelona and Madrid, wherever you are now.",
     image: {
-      src: "/images/barcelona-street.jpg",
-      alt: "A student with a suitcase on a quiet Barcelona street",
+      src: "/images/service-remote.jpg",
+      alt: "A student planning her move on a tablet while waiting at a Spanish train station",
       slot: "remote-hero",
+      ratio: "16 / 9",
     },
     hero: { href: "/get-a-quote/?service=remote", label: "Plan My Remote Move" },
     sections: [
@@ -492,9 +504,10 @@ export function guardianshipPage(phase: Phase): ServiceDetail {
     title: "Academic Guardianship in Spain",
     intro: "Professional local representation for international students under 18 in Barcelona and Madrid.",
     image: {
-      src: "/images/madrid-campus.jpg",
-      alt: "A student and parent in a meeting at a student services desk",
+      src: "/images/service-guardianship.jpg",
+      alt: "A group of students talking with a local guide on a historic Spanish street",
       slot: "guardian-hero",
+      ratio: "16 / 9",
     },
     hero: { href: "/get-a-quote/?service=guardian", label: "Request a Guardianship Quote" },
     sections: [

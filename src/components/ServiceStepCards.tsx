@@ -5,15 +5,21 @@ export function ServiceStepCards({
   sections,
   heading: Heading = "h2",
   iconClassName = "bg-sand text-ink",
+  gridClassName = grid,
+  cardClassName = "flex min-h-[280px] flex-col rounded-[20px] border border-ink/10 bg-white p-7 shadow-[0_18px_40px_rgba(31,42,68,0.07)] max-md:min-h-0",
+  headingClassName = "mt-6 text-[17px] leading-snug font-semibold tracking-[-0.02em] text-ink",
 }: {
   sections: readonly TextBlock[];
   heading?: "h2" | "h3";
   iconClassName?: string;
+  gridClassName?: string;
+  cardClassName?: string;
+  headingClassName?: string;
 }) {
   return (
-    <div className={grid}>
+    <div className={gridClassName}>
       {sections.map((block, index) => (
-        <article className="flex min-h-[280px] flex-col rounded-[20px] border border-ink/10 bg-white p-7 shadow-[0_18px_40px_rgba(31,42,68,0.07)] max-md:min-h-0" key={block.title}>
+        <article className={cardClassName} key={block.title}>
           <div className="flex items-center gap-3">
             <span className={`grid size-12 shrink-0 place-items-center rounded-full ${iconClassName}`}>
               <StepGlyph name={block.icon ?? fallbackIcon(index)} />
@@ -24,7 +30,7 @@ export function ServiceStepCards({
               </span>
             ) : null}
           </div>
-          <Heading className="mt-6 text-[17px] leading-snug font-semibold tracking-[-0.02em] text-ink">{block.title}</Heading>
+          <Heading className={headingClassName}>{block.title}</Heading>
           <p className="mt-3 text-[15px] leading-relaxed text-ink/70">{block.text}</p>
           {block.cta ? (
             <div className="mt-auto pt-6">

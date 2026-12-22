@@ -8,7 +8,13 @@ type PageHeroProps = {
   text: string;
   primary?: Cta;
   secondary?: Cta;
-  image?: { src: string; alt: string; slot: string };
+  image?: {
+    src: string;
+    alt: string;
+    slot: string;
+    ratio?: "4 / 3" | "3 / 2" | "4 / 5" | "9 / 16" | "1 / 1" | "16 / 9";
+    position?: string;
+  };
 };
 
 export function PageHero({ label, title, text, primary, secondary, image }: PageHeroProps) {
@@ -35,7 +41,13 @@ export function PageHero({ label, title, text, primary, secondary, image }: Page
       </div>
       {image ? (
         <div className="mx-auto mt-16 max-w-[920px] px-6 pb-8 max-md:mt-10">
-          <MediaSlot slot={image.slot} ratio="3 / 2" src={image.src} alt={image.alt} />
+          <MediaSlot
+            slot={image.slot}
+            ratio={image.ratio ?? "3 / 2"}
+            src={image.src}
+            alt={image.alt}
+            position={image.position}
+          />
         </div>
       ) : (
         <div className="h-16 max-md:h-10" />

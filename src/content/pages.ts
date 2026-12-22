@@ -110,10 +110,12 @@ export const barcelonaPage = {
     {
       title: "Plan the trip to your front door",
       text: "Confirm the airport terminal, when your housing provider can meet you and whether the keys are held elsewhere. Share your arrival window so we can discuss a transfer and first-day support.",
+      icon: "plane",
     },
     {
       title: "Look beyond the neighbourhood name",
       text: "The right location depends on the entrance you use for classes, the walk home and the time of day you travel. We can help you compare a residence with a room in a shared flat.",
+      icon: "home",
     },
   ] satisfies TextBlock[],
   localTitle: "Local support in Barcelona",
@@ -145,10 +147,12 @@ export const madridPage = {
     {
       title: "Choose a base for your week",
       text: "Make a list of the places you need to reach on class days. Compare the return trip after your last seminar, including the walk from the stop to your building. Tell us which journey matters most when we discuss housing.",
+      icon: "home",
     },
     {
       title: "Plan your first few days",
       text: "Once you know when you can collect your keys, plan a practice trip to campus. We can also help you organise local paperwork and arrival support around your schedule.",
+      icon: "calendar",
     },
   ] satisfies TextBlock[],
   localTitle: "Local support in Madrid",
@@ -166,17 +170,135 @@ export const aboutPage = {
   seo: {
     title: "About Our Student Relocation Team | T2S Premium",
     description:
-      "Meet the team behind T2S Premium and learn how Una Balaban’s move to Spain shaped our support for international students and families.",
+      "Meet Una Balaban and the T2S Premium team. Learn how a master’s move to Spain in 2013 shaped our support for international students, families and institutions.",
     canonical: `${origin}/about-us/`,
   } satisfies Seo,
   label: "About Us",
   title: "We remember our first days in Spain.",
   intro:
-    "When Una Balaban moved to Spain for her master’s studies, she faced the same questions many students ask us today. Where should I live? Which paperwork comes first? Who can help when I arrive?",
-  image: { src: "/images/barcelona-street.jpg", alt: "A student with a suitcase on a quiet Barcelona street", slot: "about-page" },
-  section: {
-    title: "A local team for the practical details",
-    text: "That experience shaped T2S Premium. Our teams in Barcelona and Madrid help students and families organise accommodation, arrival and paperwork. For moves to other Spanish cities, we offer remote planning.",
+    "When Una Balaban arrived in Spain in 2013 for her master’s studies, she faced the same questions many students ask us today. Where should I live? Which paperwork comes first? Who can help when I arrive?",
+  image: {
+    src: "/images/about-una-balaban.webp",
+    alt: "Una Balaban, founder of T2S Premium, smiling in a light tweed blazer",
+    slot: "about-page",
+    ratio: "4 / 5",
+    position: "center 20%",
+  },
+  founder: {
+    cards: [
+      {
+        title: "A new chapter in Spain",
+        text: "Una came to Spain ready for a new chapter. She soon found that settling in was harder than the course itself. Finding a room, registering an address, preparing the TIE and waiting through office appointments all took time, patience and local knowledge.",
+        icon: "plane" as const,
+      },
+      {
+        title: "Why T2S Premium started",
+        text: "Those first months made the gap clear. International students needed someone who could explain the next step, help organise the practical work and stay close when plans changed. That is why she founded T2S Premium.",
+        icon: "pin" as const,
+      },
+      {
+        title: "Our mission",
+        text: "Make the practical side of a student move easier, so students and families can focus on the studies, the city and the first weeks of a new life in Spain.",
+        icon: "check" as const,
+      },
+    ] satisfies TextBlock[],
+  },
+  helpTitle: "What we help with",
+  help: [
+    {
+      title: "Accommodation",
+      text: "Compare a room, a student residence or a private apartment, and plan the search around campus and arrival dates.",
+      href: "/services/student-accommodation/",
+    },
+    {
+      title: "Arrival and first weeks",
+      text: "Organise the journey from the airport, key collection and the practical steps of the first week in Spain.",
+      href: "/services/student-relocation/",
+    },
+    {
+      title: "Paperwork",
+      text: "Prepare for local registration, NIE or TIE appointments and the documents students usually need after arrival.",
+      href: "/services/immigration-and-documents/",
+    },
+    {
+      title: "Family support",
+      text: "Agree practical appointments and how parents will stay informed while a student settles in.",
+      href: "/services/family-support/",
+    },
+    {
+      title: "Academic guardianship",
+      text: "Arrange local representation for a student under 18 in Barcelona or Madrid, including urgent incident support.",
+      href: "/services/academic-guardianship/",
+    },
+    {
+      title: "Other Spanish cities",
+      text: "If the move is outside Barcelona and Madrid, plan housing and paperwork with remote consultations and written guidance.",
+      href: "/services/remote-relocation/",
+    },
+  ],
+  peopleTitle: "Who we work with",
+  people: [
+    {
+      title: "Students",
+      text: "International students moving for a degree, a master’s or another study programme, whether they already have housing or still need to find it.",
+      icon: "campus" as const,
+      cta: { href: "/get-a-quote/", label: "Tell us your plans" },
+    },
+    {
+      title: "Parents and families",
+      text: "Families who want a local contact for arrival, paperwork and day-to-day questions, including guardianship when a student is under 18.",
+      icon: "people" as const,
+      cta: { href: "/services/family-support/", label: "See family support" },
+    },
+    {
+      title: "Institutions",
+      text: "Universities, business schools, schools, agencies and programme organisers who want admitted students to have a practical contact in Spain.",
+      icon: "docs" as const,
+      cta: { href: "/for-institutions/#partnership", label: "Become a Partner" },
+      featured: true,
+    },
+  ] satisfies TextBlock[],
+  placesTitle: "Where we work",
+  places: [
+    {
+      title: "Barcelona",
+      text: "Local support for housing, arrival, documents and academic guardianship, with an office at Carrer de Rosselló 217.",
+      href: "/barcelona/",
+      label: "Barcelona support",
+    },
+    {
+      title: "Madrid",
+      text: "Local support planned around campus sites, housing and the first days in the capital, with an office at Calle José Ortega y Gasset 73.",
+      href: "/madrid/",
+      label: "Madrid support",
+    },
+    {
+      title: "Elsewhere in Spain",
+      text: "Remote planning for cities such as Valencia, Málaga or Sevilla, with consultations and written next steps.",
+      href: "/services/remote-relocation/",
+      label: "Remote relocation",
+    },
+  ],
+  approachTitle: "How we work with you",
+  approach: [
+    {
+      title: "Tell us your plans",
+      text: "Share your destination, dates and what you have already arranged. We review the request before suggesting the next step.",
+    },
+    {
+      title: "See the scope first",
+      text: "You receive the support, fee and next steps in a personalised proposal. An enquiry does not confirm a booking.",
+    },
+    {
+      title: "Arrive with a plan",
+      text: "Our team coordinates the agreed support as you settle in. Official fees and third-party expenses stay separate unless they are expressly included.",
+    },
+  ],
+  closer: {
+    title: "Ready to talk through your move?",
+    text: "Tell us where you are going and when you plan to arrive. We will help you choose the right support.",
+    primary: { href: "/get-a-quote/", label: "Get a Quote" },
+    secondary: { href: "/contact/", label: "Contact Our Team" },
   },
   primary: { href: "/services/", label: "Explore Our Services" },
   secondary: { href: "/get-a-quote/", label: "Get a Quote" },
@@ -305,10 +427,110 @@ export const partnershipCopy = {
 export const privacyPage = {
   seo: {
     title: "Privacy Policy | T2S Premium",
-    description: "Contact our Barcelona or Madrid team by phone, email or WhatsApp.",
+    description:
+      "How T2S Premium collects, uses and protects personal information when you visit this website or contact our Barcelona and Madrid team.",
     canonical: `${origin}/privacy-policy/`,
   } satisfies Seo,
   label: "Privacy Policy",
   title: "Privacy Policy",
-  intro: "Contact our team",
+  intro: "How we collect, use and protect personal information when you visit this website or contact T2S Premium.",
+  updated: "22 December 2026",
+  sections: [
+    {
+      title: "Who is responsible",
+      paragraphs: [
+        "T2S Premium is responsible for the personal information described in this policy. This website is t2spremium.eu.",
+        "You can contact us at office@t2spremium.eu, by WhatsApp on +34 663 44 32 43, or at our offices at Carrer de Rosselló 217, Barcelona, and Calle José Ortega y Gasset 73, Madrid.",
+      ],
+    },
+    {
+      title: "Information we collect",
+      paragraphs: [
+        "We collect information you choose to give us when you ask for a quote, discuss a partnership, or contact us by email, phone or WhatsApp.",
+      ],
+      items: [
+        "Quote form: your name, email, phone or WhatsApp number, whether you are a student, parent or guardian, institution or agency, destination city, expected arrival date, the help you need, and any additional message.",
+        "Partnership form: organisation name and type, contact name, work email, phone number, campus or destination, expected intake, estimated student numbers, partnership model, and your message.",
+        "Messages you send us directly by email, phone or WhatsApp.",
+      ],
+      after: [
+        "During a visit, your browser may store a city or organisation choice for that session so the forms stay consistent. This website does not use advertising or analytics cookies.",
+        "Please leave passport numbers, medical details, student records and other sensitive information out of the website forms.",
+      ],
+    },
+    {
+      title: "How we use it",
+      paragraphs: ["We use personal information to:"],
+      items: [
+        "reply to your enquiry and prepare a quote",
+        "arrange and deliver a service you ask for",
+        "discuss a partnership with an institution or agency",
+        "keep records of the support we provide",
+        "meet legal obligations",
+      ],
+      after: [
+        "We do not sell personal information. We do not use website enquiries for unrelated marketing.",
+      ],
+    },
+    {
+      title: "Legal bases",
+      paragraphs: [
+        "Under the GDPR and Spanish data protection law, we process personal information to take steps at your request before a contract, to perform a contract, because of our legitimate interest in answering enquiries and operating this website, to meet a legal obligation, or where we ask for your consent.",
+        "The privacy checkbox on our forms confirms that you have read this policy. It is not a request for marketing messages.",
+      ],
+    },
+    {
+      title: "Who we share it with",
+      paragraphs: ["We share information only when needed:"],
+      items: [
+        "with people at T2S Premium who handle your enquiry or service",
+        "with providers who help us host the website, receive messages and communicate with you",
+        "with a housing provider, school or other party when that sharing is needed for a service you asked us to arrange",
+        "with public authorities when the law requires it",
+      ],
+      after: [
+        "If you follow a link to WhatsApp, Instagram or Facebook, that service processes your information under its own privacy policy.",
+      ],
+    },
+    {
+      title: "How long we keep it",
+      paragraphs: [
+        "We keep enquiry information for as long as needed to respond and follow up. If you become a client, we keep the information needed for the service and for any period required by law, accounting rules, or the defence of legal claims.",
+        "A city or organisation choice stored in your browser lasts only for the current browser session.",
+      ],
+    },
+    {
+      title: "Students under 18",
+      paragraphs: [
+        "Academic guardianship and family support can involve a student under 18. Enquiries about a minor should be made by a parent or legal guardian.",
+        "For an initial conversation, we ask only for the information needed to understand the request. Identity documents and medical details should be shared later through a secure channel we agree with you, not through the public form.",
+      ],
+    },
+    {
+      title: "Your rights",
+      paragraphs: [
+        "You can ask to access, correct or delete your information, restrict or object to certain processing, or receive a copy of information you provided. Where processing is based on consent, you can withdraw that consent.",
+        "To use these rights, email office@t2spremium.eu. You can also complain to the Spanish Data Protection Agency.",
+      ],
+      links: [{ href: "https://www.aepd.es/", label: "Agencia Española de Protección de Datos" }],
+    },
+    {
+      title: "Security",
+      paragraphs: [
+        "We take reasonable steps to protect personal information. No website or email transmission is completely secure. If you need to send documents, contact us first so we can agree a suitable way to receive them.",
+      ],
+    },
+    {
+      title: "Links to other websites",
+      paragraphs: [
+        "This website links to other sites, including official sources in the Student Hub. Their privacy practices are their own.",
+      ],
+    },
+    {
+      title: "Changes to this policy",
+      paragraphs: [
+        "We may update this policy. The date at the top of this page shows when it was last changed.",
+      ],
+    },
+  ],
 };

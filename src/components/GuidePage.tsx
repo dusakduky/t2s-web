@@ -15,9 +15,11 @@ export function GuidePage({ guide }: { guide: Guide }) {
   return (
     <main id="t2s-content" tabIndex={-1}>
       <article>
-        <header className="bg-ink text-white">
-          <div className={`${wrap} grid min-h-[640px] grid-cols-2 items-stretch gap-x-16 py-16 max-desk:min-h-0 max-desk:grid-cols-1 max-desk:gap-y-10 max-desk:py-12 max-md:py-10`}>
-            <div className="flex min-h-[520px] flex-col max-desk:min-h-0">
+        <header className="bg-ink text-white desk:h-[80vh]">
+          <div
+            className={`${wrap} grid h-full min-h-0 grid-cols-2 items-stretch gap-x-16 py-16 max-desk:min-h-0 max-desk:grid-cols-1 max-desk:gap-y-10 max-desk:py-12 max-md:py-10`}
+          >
+            <div className="flex min-h-0 flex-col desk:h-full">
               <div>
                 <a className="text-[12px] font-bold tracking-[0.18em] text-white/70 uppercase no-underline hover:text-white" href="/student-hub/">
                   Student Hub
@@ -35,7 +37,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
               </div>
             </div>
             {media ? (
-              <div className="relative min-h-[520px] overflow-hidden rounded-[20px] max-desk:min-h-[420px] max-md:min-h-[280px]">
+              <div className="relative min-h-[280px] overflow-hidden rounded-[20px] max-desk:min-h-[420px] desk:min-h-0 desk:h-full">
                 <img src={media.src} alt={media.alt} className="absolute inset-0 h-full w-full object-cover" />
               </div>
             ) : null}

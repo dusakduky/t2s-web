@@ -2,28 +2,28 @@ import { formatGuideDate, type Guide } from "../content/hub";
 
 export const guideMedia: Record<string, { src: string; alt: string }> = {
   "nie-vs-tie": {
-    src: "/images/barcelona-street.jpg",
-    alt: "A student with a suitcase on a quiet Barcelona street",
+    src: "/images/guide-nie-vs-tie.jpg",
+    alt: "A student reviewing paperwork with a laptop and passport at an outdoor table",
   },
   "student-accommodation-spain": {
-    src: "/images/student-home.jpg",
-    alt: "A sunlit student room with a suitcase by the window",
+    src: "/images/guide-student-accommodation.jpg",
+    alt: "A student holding apartment keys in a sunlit rental flat",
   },
   empadronamiento: {
-    src: "/images/madrid-campus.jpg",
-    alt: "A student and parent in a meeting at a student services desk",
+    src: "/images/guide-empadronamiento.jpg",
+    alt: "A student handing documents to staff at a municipal office counter",
   },
   "moving-to-barcelona": {
-    src: "/images/barcelona-city.jpg",
-    alt: "Barcelona rooftops in late-day light",
+    src: "/images/guide-moving-barcelona.jpg",
+    alt: "A student with a suitcase checking a map on a palm-lined Barcelona street",
   },
   "moving-to-madrid": {
-    src: "/images/madrid-city.jpg",
-    alt: "A leafy Madrid street in the evening",
+    src: "/images/guide-moving-madrid.jpg",
+    alt: "A student with a suitcase on a sunny Madrid street by a Metro entrance",
   },
   "guardianship-for-parents": {
-    src: "/images/madrid-arrival.jpg",
-    alt: "A student crossing a sunlit plaza in Madrid",
+    src: "/images/guide-guardianship-parents.jpg",
+    alt: "A parent and student meeting an advisor at a courtyard table",
   },
 };
 

@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { barcelonaPage, madridPage } from "../content/pages";
 import { applySeo } from "../lib/seo";
-import { btnGhost, btnGold, btnNavy, card, grid, section, wrap } from "../lib/ui";
+import { btnGhost, btnGold, btnNavy, section, wrap } from "../lib/ui";
 import { PageHero } from "./PageHero";
+import { ServiceStepCards } from "./ServiceStepCards";
 
 export function BarcelonaPage() {
   return <CityPage page={barcelonaPage} />;
@@ -29,14 +30,10 @@ function CityPage({ page }: { page: typeof barcelonaPage | typeof madridPage }) 
       />
       <section className={section}>
         <div className={wrap}>
-          <div className={grid}>
-            {page.sections.map((block) => (
-              <article className={card} key={block.title}>
-                <h2 className="text-xl leading-snug font-bold">{block.title}</h2>
-                <p className="text-base leading-relaxed">{block.text}</p>
-              </article>
-            ))}
-          </div>
+          <ServiceStepCards
+            sections={page.sections}
+            gridClassName="grid grid-cols-2 gap-7 max-md:grid-cols-1 max-md:gap-4"
+          />
         </div>
       </section>
       <section className={`${section} bg-sand`}>

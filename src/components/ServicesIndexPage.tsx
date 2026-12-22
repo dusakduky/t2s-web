@@ -2,8 +2,9 @@ import { useEffect } from "react";
 import { pricedFees, servicesIndex, servicesIndexIntro, servicesIndexSeo } from "../content/services";
 import { madridPhase } from "../lib/period";
 import { applySeo } from "../lib/seo";
-import { btnGhost, btnGold, btnNavy, card, cardLink, section, wrap } from "../lib/ui";
+import { btnGhost, btnGold, section, wrap } from "../lib/ui";
 import { FeeTable } from "./FeeTable";
+import { ServicesCards } from "./ServicesCards";
 
 export function ServicesIndexPage() {
   const phase = madridPhase();
@@ -26,31 +27,7 @@ export function ServicesIndexPage() {
         </div>
       </section>
 
-      <section className={`${section} bg-sand`}>
-        <div className={wrap}>
-          <div className="grid grid-cols-3 items-stretch gap-4 max-desk:grid-cols-1">
-            {servicesIndex.cards.map((cardItem, index) => {
-              const media = servicesIndex.cardMedia[index];
-              return (
-                <article className={`${card} min-h-[70vh] items-center justify-between px-6 pt-8 pb-7 text-center`} key={cardItem.href}>
-                  <h2 className="text-xl leading-snug font-bold">
-                    <a className={cardLink} href={cardItem.href}>
-                      {cardItem.title}
-                    </a>
-                  </h2>
-                  {media ? (
-                    <img src={media.src} alt={media.alt} className="h-[36vh] w-[26vh] rounded-full object-cover" />
-                  ) : null}
-                  <p className="max-w-[28ch] text-base leading-relaxed">{cardItem.text}</p>
-                  <a className={`${btnNavy} mt-1`} href={cardItem.href}>
-                    Explore
-                  </a>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <ServicesCards />
 
       <section className={`${section} bg-paper`} id="fees">
         <div className={wrap}>
