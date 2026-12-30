@@ -52,7 +52,7 @@ export function FaqSection({
   }, []);
 
   return (
-    <section className={`${section} bg-paper`}>
+    <section className={`${section} bg-sand`}>
       <div className={wrap}>
         <div className="grid grid-cols-2 items-start gap-x-6 gap-y-12 max-desk:grid-cols-1">
           <div
@@ -79,7 +79,7 @@ export function FaqSection({
               const isOpen = openIndex === index;
               const panelId = `t2s-faq-${index}`;
               return (
-                <div className="rounded-[20px] bg-sand px-10 py-8 max-md:p-6" key={faq.q}>
+                <div className="rounded-[20px] bg-paper px-10 py-8 max-md:p-6" key={faq.q}>
                   <button
                     type="button"
                     className="flex w-full cursor-pointer items-center justify-between gap-6 bg-transparent p-0 text-left text-ink"

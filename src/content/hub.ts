@@ -31,7 +31,7 @@ export const hubSeo: Seo = {
 
 export const hubCopy = {
   label: "THE T2S PREMIUM STUDENT HUB",
-  title: "Your guide to studying and living in Spain.",
+  title: "Your guide to studying and living in Spain",
   text: "Expert advice, practical guides and everything you need to prepare for your next chapter.",
   searchLabel: "Search student guides",
   searchPlaceholder: "Search student guides…",

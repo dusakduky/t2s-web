@@ -1,4 +1,5 @@
 import { closer } from "../content/home";
+import { openCookieSettings } from "../lib/consent";
 import { contacts } from "../lib/site";
 import { btnGold, wrap } from "../lib/ui";
 import { madridYear } from "../lib/period";
@@ -124,7 +125,12 @@ export function Footer() {
             <a className={metaLink} href="/privacy-policy/">
               Privacy Policy
             </a>
-            <button type="button" id="t2s-cookies" className={`${metaLink} border-0 bg-transparent p-0`}>
+            <button
+              type="button"
+              id="t2s-cookies"
+              className={`${metaLink} cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-white`}
+              onClick={openCookieSettings}
+            >
               Cookie settings
             </button>
           </div>

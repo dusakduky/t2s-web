@@ -2,6 +2,7 @@ export const wrap = "mx-auto w-full max-w-[1400px] px-10 max-desk:px-6 max-md:px
 export const wrapNarrow = "mx-auto w-full max-w-[820px] px-10 max-desk:px-6 max-md:px-5";
 export const wrapForm = "mx-auto w-full max-w-[1000px] px-10 max-desk:px-6 max-md:px-5";
 export const section = "py-28 max-desk:py-20 max-md:py-16";
+export const kicker = "mb-6 text-[12px] leading-snug font-bold tracking-[0.22em] text-ink uppercase";
 export const heading =
   "mb-7 max-w-[16ch] font-serif text-[clamp(32px,4vw,48px)] font-normal leading-[1.15]";
 export const lede = "mt-5 max-w-[38rem] text-base leading-relaxed";

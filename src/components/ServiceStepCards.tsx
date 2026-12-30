@@ -1,10 +1,13 @@
 import type { StepIcon, TextBlock } from "../content/services";
 import { btnNavy, grid } from "../lib/ui";
 
+const stepIconButton =
+  "bg-ink text-white shadow-[0_10px_22px_rgba(31,42,68,0.16)] ring-1 ring-ink/10";
+
 export function ServiceStepCards({
   sections,
   heading: Heading = "h2",
-  iconClassName = "bg-sand text-ink",
+  iconClassName = stepIconButton,
   gridClassName = grid,
   cardClassName = "flex min-h-[280px] flex-col rounded-[20px] border border-ink/10 bg-white p-7 shadow-[0_18px_40px_rgba(31,42,68,0.07)] max-md:min-h-0",
   headingClassName = "mt-6 text-[17px] leading-snug font-semibold tracking-[-0.02em] text-ink",
@@ -21,7 +24,9 @@ export function ServiceStepCards({
       {sections.map((block, index) => (
         <article className={cardClassName} key={block.title}>
           <div className="flex items-center gap-3">
-            <span className={`grid size-12 shrink-0 place-items-center rounded-full ${iconClassName}`}>
+            <span
+              className={`grid size-12 shrink-0 place-items-center rounded-full ${iconClassName}`}
+            >
               <StepGlyph name={block.icon ?? fallbackIcon(index)} />
             </span>
             {block.tag ? (

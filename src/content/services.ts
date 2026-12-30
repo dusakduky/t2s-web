@@ -51,7 +51,7 @@ export type ServiceDetail = {
     src: string;
     alt: string;
     slot: string;
-    ratio?: "4 / 3" | "3 / 2" | "4 / 5" | "9 / 16" | "1 / 1" | "16 / 9";
+    ratio?: "4 / 3" | "3 / 2" | "4 / 5" | "3 / 4" | "9 / 16" | "1 / 1" | "16 / 9";
     position?: string;
   };
   hero: Cta;
@@ -73,7 +73,7 @@ export const indexFees: readonly FeeRow[] = [
   { name: "Hospital assistance (2 hours)", fee: "€290", href: "/get-a-quote/?service=hospital", aria: quote("Hospital assistance (2 hours)") },
   { name: "Housing Strategy & Listing Review", fee: "€250", href: "/get-a-quote/?service=listing-review", aria: quote("Housing Strategy & Listing Review") },
   { name: "Room or Residence Placement", fee: "€590", href: "/get-a-quote/?service=room", aria: quote("Room or Residence Placement") },
-  { name: "Full Apartment Search", fee: "From €1,490", href: "/get-a-quote/?service=apartment", aria: quote("Full Apartment Search") },
+  { name: "Full Apartment Search", fee: "€890", href: "/get-a-quote/?service=apartment", aria: quote("Full Apartment Search") },
   { name: "NIE or TIE preparation", fee: "€195", href: "/get-a-quote/?service=nie-tie", aria: quote("NIE or TIE preparation") },
   { name: "NIE or TIE with accompaniment", fee: "€395", href: "/get-a-quote/?service=nie-tie-visit", aria: quote("NIE or TIE with accompaniment") },
   { name: "TIE renewal", fee: "€350", href: "/get-a-quote/?service=renewal", aria: quote("TIE renewal") },
@@ -107,12 +107,17 @@ export const servicesIndex = {
     text: item.text,
   })),
   cardMedia: [
-    { src: "/images/service-relocation.jpg", alt: "A student arriving at the airport and meeting local support beside a taxi", slot: "services-relocation", position: "48% 42%" },
-    { src: "/images/service-accommodation.jpg", alt: "Two students looking at accommodation options on a laptop in a bright apartment", slot: "services-housing", position: "82% 42%" },
-    { src: "/images/service-immigration.jpg", alt: "Two students reviewing documents and a passport at an outdoor cafe", slot: "services-documents", position: "50% 38%" },
-    { src: "/images/service-family-support.jpg", alt: "A student with her parents and a local adviser looking at a map in a Spanish square", slot: "services-family", position: "50% 42%" },
-    { src: "/images/service-remote.jpg", alt: "A student planning her move on a tablet while waiting at a Spanish train station", slot: "services-remote", position: "72% 40%" },
-    { src: "/images/service-guardianship.jpg", alt: "A group of students talking with a local guide on a historic Spanish street", slot: "services-guardian", position: "52% 62%" },
+    {
+      src: "/images/service-relocation.jpg?v=7",
+      alt: "A smiling student with a notebook standing outdoors on campus",
+      slot: "services-relocation",
+      position: "38% 42%",
+    },
+    { src: "/images/service-accommodation.jpg?v=7", alt: "Bright open-plan living room and dining area in a modern apartment", slot: "services-housing", position: "50% 45%" },
+    { src: "/images/service-immigration.jpg?v=7", alt: "A passport and visa application forms on a desk", slot: "services-documents", position: "50% 40%" },
+    { src: "/images/service-family-support.jpg?v=7", alt: "A smiling family working through paperwork together at home", slot: "services-family", position: "50% 40%" },
+    { src: "/images/service-remote.jpg?v=8", alt: "Historic university campus with a clocktower and green lawns", slot: "services-remote", position: "50% 42%" },
+    { src: "/images/service-guardianship.jpg?v=6", alt: "A teacher helping students with a lesson in a sunlit classroom", slot: "services-guardian", position: "50% 42%" },
   ],
   feesTitle: "What does each service cost?",
   feesIntro: [
@@ -184,11 +189,11 @@ export function relocationPage(phase: Phase): ServiceDetail {
     title: "Student Relocation Services in Spain",
     intro: "Everything you need to prepare, arrive and settle into your new life in Spain.",
     image: {
-      src: "/images/service-relocation.jpg",
-      alt: "A student arriving at the airport and meeting local support beside a taxi",
+      src: "/images/service-relocation.jpg?v=7",
+      alt: "A smiling student with a notebook standing outdoors on campus",
       slot: "relocation-hero",
-      ratio: "16 / 9",
-      position: "center 42%",
+      ratio: "3 / 4",
+      position: "center",
     },
     hero: { href: "/get-a-quote/?service=relocation", label: "Get My Relocation Quote" },
     sections: [
@@ -244,10 +249,11 @@ export function accommodationPage(phase: Phase): ServiceDetail {
     title: "Find Your Student Home in Spain",
     intro: "Personalised accommodation support in Barcelona and Madrid.",
     image: {
-      src: "/images/service-accommodation.jpg",
-      alt: "Two students looking at accommodation options on a laptop in a bright apartment",
+      src: "/images/service-accommodation.jpg?v=7",
+      alt: "Bright open-plan living room and dining area in a modern apartment",
       slot: "housing-hero",
-      ratio: "16 / 9",
+      ratio: "3 / 4",
+      position: "center",
     },
     hero: { href: "/get-a-quote/?service=housing", label: "Get Accommodation Support" },
     sections: [
@@ -299,10 +305,11 @@ export function documentsPage(phase: Phase): ServiceDetail {
     title: "Student Immigration and Administrative Support in Spain",
     intro: "Expert guidance for the paperwork behind your move.",
     image: {
-      src: "/images/service-immigration.jpg",
-      alt: "Two students reviewing documents and a passport at an outdoor cafe",
+      src: "/images/service-immigration.jpg?v=7",
+      alt: "A passport and visa application forms on a desk",
       slot: "documents-hero",
-      ratio: "16 / 9",
+      ratio: "3 / 4",
+      position: "center",
     },
     hero: { href: "/get-a-quote/?service=documents", label: "Get Help With My Documents" },
     sections: [
@@ -355,10 +362,11 @@ export function familyPage(phase: Phase): ServiceDetail {
     title: "Family Support for Students in Spain",
     intro: "Agree how your family will stay informed as your student settles in.",
     image: {
-      src: "/images/service-family-support.jpg",
-      alt: "A student with her parents and a local adviser looking at a map in a Spanish square",
+      src: "/images/service-family-support.jpg?v=7",
+      alt: "A smiling family working through paperwork together at home",
       slot: "family-hero",
-      ratio: "16 / 9",
+      ratio: "3 / 4",
+      position: "center",
     },
     hero: { href: "/get-a-quote/?service=family", label: "Ask About Family Support" },
     sections: now
@@ -425,10 +433,11 @@ export function remotePage(phase: Phase): ServiceDetail {
     title: "Remote Relocation Support Across Spain",
     intro: "Prepare for a move beyond Barcelona and Madrid, wherever you are now.",
     image: {
-      src: "/images/service-remote.jpg",
-      alt: "A student planning her move on a tablet while waiting at a Spanish train station",
+      src: "/images/service-remote.jpg?v=8",
+      alt: "Historic university campus with a clocktower and green lawns",
       slot: "remote-hero",
-      ratio: "16 / 9",
+      ratio: "3 / 4",
+      position: "50% 42%",
     },
     hero: { href: "/get-a-quote/?service=remote", label: "Plan My Remote Move" },
     sections: [
@@ -504,10 +513,11 @@ export function guardianshipPage(phase: Phase): ServiceDetail {
     title: "Academic Guardianship in Spain",
     intro: "Professional local representation for international students under 18 in Barcelona and Madrid.",
     image: {
-      src: "/images/service-guardianship.jpg",
-      alt: "A group of students talking with a local guide on a historic Spanish street",
+      src: "/images/service-guardianship.jpg?v=6",
+      alt: "A teacher helping students with a lesson in a sunlit classroom",
       slot: "guardian-hero",
-      ratio: "16 / 9",
+      ratio: "3 / 4",
+      position: "center",
     },
     hero: { href: "/get-a-quote/?service=guardian", label: "Request a Guardianship Quote" },
     sections: [
@@ -581,7 +591,7 @@ export function homologationPage(): ServiceDetail {
 }
 
 export const notFound = {
-  title: "We couldn’t find that page.",
+  title: "We couldn’t find that page",
   text: "Use the links below to find the service or guide you need.",
   actions: [
     { href: "/services/", label: "Explore Our Services" },
@@ -589,8 +599,9 @@ export const notFound = {
     { href: "/", label: "Back to Home", secondary: true },
   ] as const,
   seo: {
-    title: "We couldn’t find that page. | T2S Premium",
+    title: "We couldn’t find that page | T2S Premium",
     description: "Use the links below to find the service or guide you need.",
     canonical: "https://t2spremium.eu/",
+    robots: "noindex, follow",
   } satisfies Seo,
 };

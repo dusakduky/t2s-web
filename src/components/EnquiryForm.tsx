@@ -1,6 +1,16 @@
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
-import { partnershipCopy, quoteCopy, quoteCities, quoteRoles, quoteServices } from "../content/pages";
-import { compactPhone, fieldError, messages, readOrg, storeOrg } from "../lib/forms";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { formNotice, partnershipCopy, privacyPage, quoteCopy, quoteCities, quoteRoles, quoteServices } from "../content/pages";
+import {
+  compactPhone,
+  emailSubject,
+  fieldError,
+  formEndpoints,
+  messages,
+  optionLabel,
+  readOrg,
+  sendEnquiry,
+  storeOrg,
+} from "../lib/forms";
 import { madridPhase } from "../lib/period";
 import { isCityCode, readStoredCity, storeCity } from "../lib/routing";
 import { area, btnGhost, btnNavy, control, field, fieldError as errorClass, fieldLabel, formGrid, formWide } from "../lib/ui";
@@ -45,6 +55,7 @@ function QuoteForm({ search }: { search: string }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [info, setInfo] = useState("");
   const [conflict, setConflict] = useState("");
+  const submission = useSubmission(formEndpoints.quote, () => setErrors((current) => ({ ...current, email: messages.email })));
 
   const outside = values.city === "other";
   const showCoverage = values.service === "guardian" && outside;
@@ -86,7 +97,7 @@ function QuoteForm({ search }: { search: string }) {
 
   const check = (name: keyof QuoteValues, next = values) => {
     if (name === "service") {
-      const message = syncConflict(next);
+      const message = syncConflict(next) || (next.service ? "" : messages.required);
       setErrors((current) => ({ ...current, service: message }));
       return message;
     }
@@ -115,12 +126,29 @@ function QuoteForm({ search }: { search: string }) {
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const names: (keyof QuoteValues)[] = ["name", "email", "phone", "role", "city", "other_city", "arrival", "service", "message", "privacy"];
-    names.forEach((name) => check(name));
-    compactPhone(values.phone);
+    const invalid = names.filter((name) => check(name));
+    if (invalid.length) {
+      document.getElementById(`quote-${invalid[0]}`)?.focus();
+      return;
+    }
+    const city = outside ? values.other_city : optionLabel(quoteCities, values.city);
+    const service = optionLabel(services, values.service);
+    void submission.send(event.currentTarget, emailSubject("Quote", city, service), [
+      ["Full name", values.name],
+      ["email", values.email],
+      ["Phone / WhatsApp", compactPhone(values.phone)],
+      ["I am a", values.role],
+      ["Destination", outside ? `${city.trim()} (other city in Spain)` : city],
+      ["Expected arrival date", values.arrival],
+      ["Service", service],
+      ["message", values.message],
+    ]);
   };
 
+  if (submission.status === "sent") return <FormSuccess message={quoteCopy.success} />;
+
   return (
-    <form className={formGrid} method="post" action="/api/enquiries/" data-t2s-form="quote" noValidate onSubmit={onSubmit}>
+    <form className={formGrid} method="post" action={formEndpoints.quote} data-t2s-form="quote" noValidate onSubmit={onSubmit}>
       <input type="hidden" name="form_type" value="quote" />
       <p className={`${formWide} m-0 text-sm`}>{quoteCopy.required}</p>
       <Field id="quote-name" label="Full name *" error={errors.name}>
@@ -326,20 +354,20 @@ function QuoteForm({ search }: { search: string }) {
           {errors.message}
         </small>
       </div>
-      <div className={formWide} data-privacy-notice />
+      <PrivacyNotice purpose={formNotice.quote} />
       <div className={formWide}>
         <PrivacyField
           id="quote-privacy"
           checked={values.privacy}
           error={errors.privacy}
           onBlur={() => check("privacy")}
-          onChange={(checked) => update("privacy", checked)}
+          onChange={(checked) => {
+            update("privacy", checked);
+            if (checked) setErrors((current) => ({ ...current, privacy: "" }));
+          }}
         />
       </div>
-      <div className={formWide} role="status" data-form-status />
-      <button className={`${btnNavy} ${formWide} w-full min-h-14 hover:no-underline`} type="submit" disabled>
-        {quoteCopy.submit}
-      </button>
+      <FormSubmit status={submission.status} label={quoteCopy.submit} failure={quoteCopy.failure} />
     </form>
   );
 }
@@ -373,6 +401,9 @@ function PartnershipForm() {
     privacy: false,
   }));
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const submission = useSubmission(formEndpoints.partnership, () =>
+    setErrors((current) => ({ ...current, email: messages.email })),
+  );
 
   useEffect(() => {
     storeOrg("");
@@ -405,14 +436,32 @@ function PartnershipForm() {
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    (Object.keys(values) as (keyof PartnerValues)[]).forEach((name) => check(name));
+    const invalid = (Object.keys(values) as (keyof PartnerValues)[]).filter((name) => check(name));
+    if (invalid.length) {
+      document.getElementById(`partnership-${invalid[0]}`)?.focus();
+      return;
+    }
+    void submission.send(event.currentTarget, emailSubject("Partnership", values.organisation), [
+      ["Organisation", values.organisation],
+      ["Organisation type", values.org_type],
+      ["Contact name", values.name],
+      ["email", values.email],
+      ["Phone number", compactPhone(values.phone)],
+      ["Campus or destination", values.campus],
+      ["Expected intake", values.intake],
+      ["Estimated student numbers", values.students],
+      ["Partnership model", values.model],
+      ["message", values.message],
+    ]);
   };
+
+  if (submission.status === "sent") return <FormSuccess message={partnershipCopy.success} />;
 
   return (
     <form
       className={formGrid}
       method="post"
-      action="/api/enquiries/"
+      action={formEndpoints.partnership}
       data-t2s-form="partnership"
       noValidate
       onSubmit={onSubmit}
@@ -590,21 +639,102 @@ function PartnershipForm() {
           {errors.message}
         </small>
       </div>
-      <div className={formWide} data-privacy-notice />
+      <PrivacyNotice purpose={formNotice.partnership} />
       <div className={formWide}>
         <PrivacyField
           id="partnership-privacy"
           checked={values.privacy}
           error={errors.privacy}
           onBlur={() => check("privacy")}
-          onChange={(checked) => update("privacy", checked)}
+          onChange={(checked) => {
+            update("privacy", checked);
+            if (checked) setErrors((current) => ({ ...current, privacy: "" }));
+          }}
         />
       </div>
-      <div className={formWide} role="status" data-form-status />
-      <button className={`${btnNavy} ${formWide} w-full min-h-14 hover:no-underline`} type="submit" disabled>
-        {partnershipCopy.submit}
-      </button>
+      <FormSubmit status={submission.status} label={partnershipCopy.submit} failure={partnershipCopy.failure} />
     </form>
+  );
+}
+
+type SubmitStatus = "idle" | "sending" | "sent" | "failed";
+
+function useSubmission(endpoint: string, onInvalidEmail: () => void) {
+  const [status, setStatus] = useState<SubmitStatus>("idle");
+  const busy = useRef(false);
+
+  const send = async (form: HTMLFormElement, subject: string, fields: [string, string][]) => {
+    if (busy.current) return;
+    busy.current = true;
+    setStatus("sending");
+    const trap = String(new FormData(form).get("_gotcha") ?? "");
+    const result = await sendEnquiry(endpoint, subject, [...fields, ["Privacy Policy", `Read (version ${privacyPage.updated})`]], trap);
+    if (result === "sent") {
+      setStatus("sent");
+      return;
+    }
+    busy.current = false;
+    if (result === "invalid-email") {
+      onInvalidEmail();
+      setStatus("idle");
+      form.querySelector<HTMLInputElement>('input[name="email"]')?.focus();
+      return;
+    }
+    setStatus("failed");
+  };
+
+  return { status, send };
+}
+
+function FormSubmit({ status, label, failure }: { status: SubmitStatus; label: string; failure: string }) {
+  const sending = status === "sending";
+  return (
+    <div className={`${formWide} grid gap-4`}>
+      <input className="hidden" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <div role="alert" data-form-status className="empty:hidden">
+        {status === "failed" ? (
+          <p className="m-0 rounded-[16px] border border-error/30 bg-error/5 p-4 text-sm leading-relaxed text-error">{failure}</p>
+        ) : null}
+      </div>
+      <button
+        className={`${btnNavy} w-full min-h-14 cursor-pointer hover:no-underline disabled:cursor-wait disabled:opacity-60`}
+        type="submit"
+        disabled={sending}
+        aria-busy={sending}
+      >
+        {sending ? quoteCopy.sending : status === "failed" ? "Try Again" : label}
+      </button>
+    </div>
+  );
+}
+
+function FormSuccess({ message }: { message: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    ref.current?.focus({ preventScroll: true });
+    ref.current?.scrollIntoView({ block: "center" });
+  }, []);
+
+  return (
+    <div ref={ref} tabIndex={-1} role="status" className="mx-auto flex max-w-xl flex-col items-center gap-8 py-8 text-center outline-none" data-form-status data-no-reveal>
+      <p className="m-0 text-lg leading-relaxed">{message}</p>
+      <a className={btnNavy} href="/">
+        Back to Home
+      </a>
+    </div>
+  );
+}
+
+function PrivacyNotice({ purpose }: { purpose: string }) {
+  return (
+    <p className={`${formWide} m-0 text-[13px] leading-relaxed text-ink/70`} data-privacy-notice>
+      {purpose} {formNotice.shared}{" "}
+      <a className="underline underline-offset-[0.16em]" href="/privacy-policy/" target="_blank" rel="noopener">
+        Privacy Policy
+      </a>
+      .
+    </p>
   );
 }
 

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { pricedFees, servicesIndex, servicesIndexIntro, servicesIndexSeo } from "../content/services";
 import { madridPhase } from "../lib/period";
 import { applySeo } from "../lib/seo";
-import { btnGhost, btnGold, section, wrap } from "../lib/ui";
+import { btnGhost, btnGold, kicker, section, wrap } from "../lib/ui";
 import { FeeTable } from "./FeeTable";
 import { ServicesCards } from "./ServicesCards";
 
@@ -19,7 +19,7 @@ export function ServicesIndexPage() {
     <main id="t2s-content" tabIndex={-1}>
       <section className="overflow-hidden bg-paper pt-24 pb-20 max-md:pt-16 max-md:pb-14">
         <div className="mx-auto max-w-3xl px-6 text-center">
-          <p className="mb-6 text-[12px] leading-snug font-bold tracking-[0.22em] text-ink uppercase">{servicesIndex.label}</p>
+          <p className={kicker}>{servicesIndex.label}</p>
           <h1 className="mx-auto max-w-[14ch] font-serif text-[clamp(40px,6vw,72px)] leading-[0.98] font-normal">
             {servicesIndex.title}
           </h1>

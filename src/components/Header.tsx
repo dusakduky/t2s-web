@@ -325,7 +325,7 @@ function MobileItem({ href, label }: { href: string; label: string }) {
 function HamburgerIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M4 5.5h10M4 9h10M4 12.5h10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M4 5.5h10M4 9h10M4 12.5h10" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" />
     </svg>
   );
 }
@@ -333,7 +333,7 @@ function HamburgerIcon() {
 function MenuCloseIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M5 5l8 8M13 5l-8 8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M5 5l8 8M13 5l-8 8" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" />
     </svg>
   );
 }
@@ -341,13 +341,15 @@ function MenuCloseIcon() {
 function Caret() {
   return (
     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-      <path d="M3 5.2 7 9l4-3.8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M3 5.2 7 9l4-3.8" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
     </svg>
   );
 }
 
 function NavIcon({ href }: { href: string }) {
   const kind = iconKind(href);
+  const sw = 1.2;
+  const cap = { strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
     <span
       className={`mt-0.5 grid shrink-0 place-items-center text-gold max-desk:mt-0 ${kind === "plane" ? "size-[22px]" : "size-5"}`}
@@ -356,37 +358,62 @@ function NavIcon({ href }: { href: string }) {
       <svg width={kind === "plane" ? 22 : 20} height={kind === "plane" ? 22 : 20} viewBox="0 0 24 24" fill="none">
         {kind === "plane" ? (
           <>
-            <path d="M9 7.2V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6v1.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            <rect x="5" y="7.2" width="14" height="12.3" rx="2" stroke="currentColor" strokeWidth="1.6" />
-            <path d="M5 12.5h14" stroke="currentColor" strokeWidth="1.6" />
+            <path
+              d="M9 7.2V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6v1.6"
+              stroke="currentColor"
+              strokeWidth={sw}
+              {...cap}
+            />
+            <rect x="5" y="7.2" width="14" height="12.3" rx="2" stroke="currentColor" strokeWidth={sw} />
+            <path d="M5 12.5h14" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" />
           </>
         ) : null}
         {kind === "home" ? (
-          <path d="M4 11.2 12 4.5l8 6.7V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-8.8Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+          <path
+            d="M4.5 11.5 12 5l7.5 6.5V19.5a.75.75 0 0 1-.75.75H15v-5.75h-6V20.25H5.25A.75.75 0 0 1 4.5 19.5v-8Z"
+            stroke="currentColor"
+            strokeWidth={sw}
+            {...cap}
+          />
         ) : null}
         {kind === "docs" ? (
           <>
-            <path d="M7 3.5h7.2L20 9.3V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" strokeWidth="1.6" />
-            <path d="M14 3.8V9h5.4M9 13h6M9 16.5h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <path
+              d="M7.25 3.75h6.9L19.25 9.85V19.25a.75.75 0 0 1-.75.75H7.25a.75.75 0 0 1-.75-.75V4.5a.75.75 0 0 1 .75-.75Z"
+              stroke="currentColor"
+              strokeWidth={sw}
+              {...cap}
+            />
+            <path d="M14.25 4V9.25h5.25M9.25 13.25h6M9.25 16.75h4" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" />
           </>
         ) : null}
         {kind === "family" ? (
           <>
-            <circle cx="9" cy="8" r="2.3" stroke="currentColor" strokeWidth="1.6" />
-            <circle cx="16" cy="9.2" r="2" stroke="currentColor" strokeWidth="1.6" />
-            <path d="M4.5 19.5c.4-3 2.4-5 4.6-5s4.2 2 4.6 5M13.4 14.8c1.6-.4 3.4.7 4.1 2.7.4 1.1.5 1.5.5 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <circle cx="9" cy="8" r="2.15" stroke="currentColor" strokeWidth={sw} />
+            <circle cx="16" cy="9.2" r="1.85" stroke="currentColor" strokeWidth={sw} />
+            <path
+              d="M4.75 19.25c.35-2.75 2.15-4.5 4.1-4.5s3.75 1.75 4.1 4.5M13.35 14.75c1.45-.35 3.05.65 3.7 2.45"
+              stroke="currentColor"
+              strokeWidth={sw}
+              strokeLinecap="round"
+            />
           </>
         ) : null}
         {kind === "remote" ? (
           <>
-            <rect x="4" y="5" width="16" height="11" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
-            <path d="M8 20h8M12 16v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <rect x="4.25" y="5.25" width="15.5" height="10.5" rx="1.5" stroke="currentColor" strokeWidth={sw} />
+            <path d="M8.25 19.75h7.5M12 16v3.75" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" />
           </>
         ) : null}
         {kind === "life" ? (
           <>
-            <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.6" />
-            <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <circle cx="12" cy="12" r="3.75" stroke="currentColor" strokeWidth={sw} />
+            <path
+              d="M12 3.75v2M12 18.25V20.25M3.75 12h2M18.25 12H20.25M6.1 6.1l1.4 1.4M16.5 16.5l1.4 1.4M18 6.1l-1.4 1.4M7.5 16.5l-1.4 1.4"
+              stroke="currentColor"
+              strokeWidth={sw}
+              strokeLinecap="round"
+            />
           </>
         ) : null}
       </svg>

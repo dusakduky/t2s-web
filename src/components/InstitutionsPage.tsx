@@ -27,11 +27,11 @@ export function InstitutionsPage() {
               <h2 className={heading}>{institutionsPage.support.title}</h2>
               <p className="mt-0 max-w-[42rem] text-base leading-relaxed">{institutionsPage.support.text}</p>
             </div>
-            <div className="relative h-[520px] overflow-hidden rounded-[20px] max-md:h-[360px]">
+            <div className="relative h-[480px] overflow-hidden rounded-[20px] max-md:h-[340px]">
               <img
-                src="/images/madrid-campus.jpg?v=2"
-                alt="A student and parent in a meeting at a student services desk"
-                className="h-full w-full object-cover"
+                src="/images/institutions-partner.jpg"
+                alt="A university partner smiling during a video call at her desk"
+                className="h-full w-full object-cover object-[center_28%]"
               />
             </div>
           </div>
@@ -40,7 +40,7 @@ export function InstitutionsPage() {
       <section className={`${section} bg-sand`}>
         <div className={wrap}>
           <h2 className={`${heading} mb-12`}>{institutionsPage.modelsTitle}</h2>
-          <ServiceStepCards sections={institutionsPage.models} heading="h3" iconClassName="bg-paper text-ink" />
+          <ServiceStepCards sections={institutionsPage.models} heading="h3" />
         </div>
       </section>
       <FaqSection

@@ -9,7 +9,7 @@ export const homeSeo = {
 
 export const hero = {
   label: "Student relocation in Spain",
-  title: "Your new life in Spain starts here.",
+  title: "Your new life in Spain\nstarts here",
   text: "From finding your home to arranging your paperwork, our local experts help international students and their families relocate to Spain with confidence.",
   primary: { href: "/get-a-quote/?service=relocation", label: "Get My Relocation Quote" },
   secondary: { href: "/packages/", label: "Explore Our Packages" },
@@ -17,7 +17,7 @@ export const hero = {
 
 export const cityBand = "Barcelona   ·   Madrid   ·   Spain-wide remote support";
 
-export const servicesIntro = "Everything you need for your move to Spain.";
+export const servicesIntro = "Everything you need for your move to Spain";
 
 export const services = [
   {
@@ -52,7 +52,7 @@ export const services = [
   },
 ] as const;
 
-export const packagesIntro = "Choose your level of support.";
+export const packagesIntro = "Choose your level of support";
 
 export const packages = [
   {
@@ -112,7 +112,7 @@ export const packageActions = [
 ] as const;
 
 export const stepsLabel = "How it works";
-export const stepsIntro = "Your move in three simple steps.";
+export const stepsIntro = "Your move in three simple steps";
 
 export const steps = [
   { n: "01", title: "Tell us your plans", text: "Share your destination, dates and what you’ve already arranged." },
@@ -121,13 +121,13 @@ export const steps = [
 ] as const;
 
 export const guardian = {
-  title: "A trusted local guardian for your child.",
+  title: "A trusted local guardian for your child",
   text: "If your child will study in Barcelona or Madrid before turning 18, speak to us about local representation, notarial coordination and support during urgent incidents.",
   primary: { href: "/services/academic-guardianship/", label: "Explore Academic Guardianship" },
   secondary: { href: "/get-a-quote/?service=guardian", label: "Request a Guardianship Quote" },
 } as const;
 
-export const destinationsIntro = "Your destination. Our local expertise.";
+export const destinationsIntro = "Your destination. Our local expertise";
 
 export const destinations = [
   {
@@ -135,16 +135,16 @@ export const destinations = [
     title: "Barcelona",
     text: "Plan your commute, housing and arrival around your campus.",
     slot: "barcelona-card",
-    image: "/images/barcelona-city.jpg",
-    alt: "Barcelona rooftops in late-day light",
+    image: "/images/barcelona-city.jpg?v=3",
+    alt: "Park Güell at sunrise with a view over Barcelona and the sea",
   },
   {
     href: "/madrid/",
     title: "Madrid",
     text: "Compare areas and organise your first days in the capital.",
     slot: "madrid-card",
-    image: "/images/madrid-city.jpg",
-    alt: "A leafy Madrid street in the evening",
+    image: "/images/madrid-city.jpg?v=2",
+    alt: "Plaza Mayor in Madrid at sunset, with the equestrian statue in the square",
   },
   {
     href: "/services/remote-relocation/",
@@ -157,7 +157,7 @@ export const destinations = [
 ] as const;
 
 export const institutions = {
-  title: "Supporting educational institutions.",
+  title: "Supporting educational institutions",
   text: "Give admitted students and their families a direct contact for housing, paperwork and arrival questions. We can support individual referrals or a whole intake.",
   href: "/for-institutions/#partnership",
   label: "Become a Partner",
@@ -172,13 +172,106 @@ export const reasons = [
   { title: "A clear proposal", text: "See the scope and fee before you decide.", icon: "document" },
 ] as const;
 
+export const reviewsLabel = "Google reviews";
+export const reviewsIntro = "What students and\nfamilies say";
+
+export const reviews = [
+  {
+    name: "J Dj",
+    text: "I had really great experience with this company! I recommend to all students to contact them for any help! They can find solutions for every situation for u!",
+  },
+  {
+    name: "Ecem KIR",
+    text: "They handled my residence card (NIE) process, they are well organized and so helpful, thanks for the services.",
+  },
+  {
+    name: "Marija Milovanovic",
+    text: "Thank you T2S Premium team for helping us find the best accommodation ever and guide us through all legal processes when comes to relocating to Spain.",
+  },
+  {
+    name: "Blanny",
+    text: "Profesionales, puntuales y eficientes. Me ayudaron con TIE y alojamiento y me ahorraron muchísimo tiempo y estrés.",
+  },
+  {
+    name: "Balck Oliv",
+    text: "Muchas gracias por vuestra implicación y ayuda! Hemos conseguido tener una cita para el Nie muy rápido en Barcelona! Gracias de nuevo!",
+  },
+  {
+    name: "Manuella Martins",
+    text: "Increíble experiencia y trato. Recomiendo 100% el servicio, que es profesional y eficiente.",
+  },
+  {
+    name: "Emre Atalay",
+    text: "Absolutely amazing experience! From the initial consultation until I got my NIE done, their team demonstrated professionalism and efficiency. I highly recommend T2S Premium to anyone looking for a hassle-free and reliable relocation service.",
+  },
+  {
+    name: "Tomiko Osawa",
+    text: "My friend and I had terrible luck searching for an apartment in Barcelona for our study abroad program, that is until we met Jordi from T2S Premium. He was patient, friendly, responsive, and trustworthy. We are now in the flat of our dreams.",
+  },
+] as const;
+
+export const reelsLabel = "On Instagram";
+export const reelsIntro = "Students in their\nown words";
+export const reelsCta = { href: "https://www.instagram.com/t2spremium/", label: "Follow @t2spremium" };
+
+export const reels = [
+  {
+    href: "https://www.instagram.com/share/GNDDpQzdJ",
+    src: "/images/reel-01.jpg",
+    alt: "Felipe giving a thumbs-up after getting help with his NIE",
+    caption: "Meet Felipe",
+  },
+  {
+    href: "https://www.instagram.com/share/FScGsZkzg",
+    src: "/images/reel-02.jpg",
+    alt: "Andreina talking about her NIE renewal and travel documents",
+    caption: "Meet Andreina",
+  },
+  {
+    href: "https://www.instagram.com/share/GlHq6sPEp",
+    src: "/images/reel-03.jpg",
+    alt: "Vladimir smiling after a successful NIE renewal appointment",
+    caption: "Vladimir’s NIE appointment",
+  },
+  {
+    href: "https://www.instagram.com/share/F39QbZ9Df",
+    src: "/images/reel-04.jpg",
+    alt: "Lorenzo after getting his NIE with T2S Premium",
+    caption: "Meet Lorenzo",
+  },
+  {
+    href: "https://www.instagram.com/share/EON0b52eg",
+    src: "/images/reel-05.jpg",
+    alt: "A student sharing their experience with T2S Premium",
+    caption: "Real stories, real results",
+  },
+  {
+    href: "https://www.instagram.com/share/GEV1CN1Fc",
+    src: "/images/reel-06.jpg",
+    alt: "Matheus talking about studying international management in Barcelona",
+    caption: "Studying in Barcelona",
+  },
+  {
+    href: "https://www.instagram.com/share/H7Qm7zelv",
+    src: "/images/reel-07.jpg",
+    alt: "A client describing the TIE residence card process",
+    caption: "The TIE process",
+  },
+  {
+    href: "https://www.instagram.com/share/GQtIZgiBj",
+    src: "/images/reel-08.jpg",
+    alt: "A student being guided through TIE renewal",
+    caption: "TIE renewal",
+  },
+] as const;
+
 export const guides = {
-  title: "Your guide to studying\nand living in Spain.",
+  title: "Your guide to studying\nand living in Spain",
   text: "Start with a practical guide to your first days, your paperwork or your housing search.",
   more: { href: "/student-hub/", label: "Explore the Student Hub" },
 } as const;
 
-export const faqIntro = "Frequently asked questions.";
+export const faqIntro = "Frequently asked questions";
 
 export const faqs = [
   {

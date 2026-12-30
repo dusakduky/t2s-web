@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from "react";
+import { CookieBanner } from "./components/CookieBanner";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { HomePage } from "./components/HomePage";
@@ -146,6 +147,7 @@ export default function App() {
       <Page path={location.path} search={location.search} />
       <Footer />
       <MobileBar />
+      <CookieBanner />
     </>
   );
 }

@@ -74,7 +74,7 @@ export function HubPage({ search }: { search: string }) {
 
       <section className={`relative overflow-hidden ${section} bg-ink text-white`} data-no-reveal>
         <img
-          src="/images/barcelona-city.jpg"
+          src="/images/barcelona-city.jpg?v=3"
           alt=""
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
         />

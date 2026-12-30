@@ -23,9 +23,10 @@ export function ServiceDetailPage({ page }: { page: ServiceDetail }) {
         text={page.intro}
         primary={page.hero}
         image={page.image}
+        layout="split"
       />
 
-      <section className={section}>
+      <section className="pb-28 max-desk:pb-20 max-md:pb-16">
         <div className={wrap}>
           <ServiceStepCards sections={page.sections} />
         </div>

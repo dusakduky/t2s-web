@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { aboutPage, contactPage, goldPage, privacyPage } from "../content/pages";
 import { applySeo } from "../lib/seo";
-import { btnGhost, btnGhostLight, btnGold, card, grid, heading, lede, section, wrap, wrapNarrow } from "../lib/ui";
+import { btnGhost, btnGhostLight, btnGold, card, grid, heading, kicker, lede, section, wrap, wrapNarrow } from "../lib/ui";
 import { DestinationsSection } from "./DestinationsSection";
 import { PageHero } from "./PageHero";
 import { ServiceStepCards } from "./ServiceStepCards";
@@ -16,10 +16,10 @@ export function AboutPage() {
     <main id="t2s-content" tabIndex={-1}>
       <section className="bg-white pt-3 pb-16 max-md:pt-2 max-md:pb-12">
         <div className={`${wrap} grid gap-3`}>
-          <div className="grid min-h-[calc(100vh-6.5rem)] grid-cols-2 gap-3 max-desk:min-h-0 max-desk:grid-cols-1 max-md:gap-3">
+          <div className="grid h-[80vh] min-h-0 grid-cols-2 gap-3 max-desk:h-auto max-desk:min-h-0 max-desk:grid-cols-1 max-md:gap-3">
             <div className="flex min-h-0 flex-col justify-between rounded-[28px] border border-ink/10 bg-white px-10 py-10 max-desk:min-h-[520px] max-md:min-h-0 max-md:rounded-[22px] max-md:px-6 max-md:py-8">
               <div>
-                <p className="mb-6 text-[12px] leading-snug font-bold tracking-[0.22em] text-ink uppercase">{aboutPage.label}</p>
+                <p className={kicker}>{aboutPage.label}</p>
                 <h1 className="max-w-[11ch] font-serif text-[clamp(40px,5.2vw,72px)] leading-[0.98] font-normal">{aboutPage.title}</h1>
               </div>
               <div className="mt-16 max-w-[34rem] max-md:mt-10">
@@ -46,7 +46,6 @@ export function AboutPage() {
           <ServiceStepCards
             sections={aboutPage.founder.cards}
             heading="h2"
-            iconClassName="bg-paper text-ink"
             gridClassName="grid grid-cols-3 gap-3 max-desk:grid-cols-1"
             cardClassName="flex min-h-[280px] flex-col rounded-[28px] border border-ink/10 bg-white p-8 max-md:min-h-0 max-md:rounded-[22px] max-md:p-6"
             headingClassName="mt-6 text-[22px] leading-snug font-semibold tracking-[-0.02em] text-ink max-md:text-[20px]"
@@ -57,7 +56,7 @@ export function AboutPage() {
       <section className={`${section} bg-white`}>
         <div className={wrap}>
           <h2 className={`${heading} mb-12`}>{aboutPage.peopleTitle}</h2>
-          <ServiceStepCards sections={aboutPage.people} heading="h3" iconClassName="bg-paper text-ink" />
+          <ServiceStepCards sections={aboutPage.people} heading="h3" />
         </div>
       </section>
       <DestinationsSection title={aboutPage.placesTitle} />
@@ -72,10 +71,10 @@ export function AboutPage() {
             {aboutPage.approach.map((item, index) => (
               <article className="relative" key={item.title}>
                 <span
-                  className="absolute top-[5px] left-0 size-2.5 -translate-y-1/2 rounded-full border border-white/55 bg-ink max-md:hidden"
+                  className="absolute -top-[31px] left-0 size-2.5 -translate-y-1/2 rounded-full border border-white/55 bg-ink max-md:hidden"
                   aria-hidden="true"
                 />
-                <p className="pt-12 text-[clamp(44px,4.6vw,64px)] leading-none font-medium tracking-[-0.04em] text-white/40 max-md:pt-0">
+                <p className="text-[clamp(44px,4.6vw,64px)] leading-none font-medium tracking-[-0.04em] text-white/40">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="mt-5 text-[clamp(26px,2.2vw,32px)] leading-none font-semibold tracking-[-0.02em] text-white">
@@ -176,11 +175,11 @@ export function PrivacyPage() {
         primary={{ href: "/contact/", label: "Contact Our Team" }}
         secondary={{ href: "mailto:office@t2spremium.eu", label: "office@t2spremium.eu" }}
       />
-      <section className={section}>
+      <section className={section} data-no-reveal>
         <div className={wrapNarrow}>
           <p className="mb-12 text-sm text-ink/55">Last updated {privacyPage.updated}</p>
           {privacyPage.sections.map((block, index) => (
-            <section className={index === 0 ? "" : "mt-12 border-t border-ink/10 pt-12"} key={block.title}>
+            <section id={block.id} className={index === 0 ? "" : "mt-12 border-t border-ink/10 pt-12"} key={block.title}>
               <h2 className="mb-4 font-serif text-[clamp(26px,3vw,34px)] leading-[1.15] font-normal">{block.title}</h2>
               {block.paragraphs.map((paragraph) => (
                 <p className="mt-4 mb-0 text-base leading-relaxed first:mt-0" key={paragraph}>

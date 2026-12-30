@@ -1,59 +1,90 @@
+import { useEffect, useRef, useState } from "react";
 import { guardian } from "../content/home";
 import { actions, btnGhost, btnNavy, heading, lede, section, wrap } from "../lib/ui";
 
-const columnOne = [
+const slides = [
   {
-    src: "/images/barcelona-street-wide.jpg",
-    alt: "A student with a suitcase on a quiet Barcelona street",
+    src: "/images/guardian-slide-meeting.jpg?v=5",
+    alt: "A teacher helping teenage students with their homework",
   },
   {
-    src: "/images/student-room-wide.jpg",
-    alt: "A sunlit student room with a desk by the window",
+    src: "/images/guardian-slide-walk.jpg?v=4",
+    alt: "A teacher going through papers with two students",
   },
   {
-    src: "/images/madrid-elegance.jpg",
-    alt: "A woman in a light coat on a sunlit Madrid street",
-  },
-];
-
-const columnTwo = [
-  {
-    src: "/images/park-guell.jpg",
-    alt: "A crowded path at Park Güell in Barcelona",
+    src: "/images/guardian-slide-campus.jpg?v=5",
+    alt: "Parents and children at the kitchen table during schoolwork",
   },
   {
-    src: "/images/barcelona-apartment-wide.jpg",
-    alt: "A student unpacking in a sunlit Barcelona apartment",
-  },
-  {
-    src: "/images/barcelona-city.jpg",
-    alt: "Sunlit buildings in Barcelona",
+    src: "/images/guardian-slide-park.jpg?v=5",
+    alt: "Barcelona from Park Güell, with the city and sea beyond",
   },
 ];
 
-const frame = "h-[300px] w-full overflow-hidden rounded-[20px] max-md:h-[240px]";
+const AUTO_MS = 3200;
+const SWIPE_PX = 48;
 
-function GalleryColumn({
-  images,
-  direction,
-}: {
-  images: { src: string; alt: string }[];
-  direction: "down" | "up";
-}) {
-  const frames = [...images, ...images];
+function GuardianSlideshow() {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  const step = (delta: number) => {
+    setIndex((current) => (current + delta + slides.length) % slides.length);
+  };
+
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => step(1), AUTO_MS);
+    return () => window.clearInterval(id);
+  }, [paused]);
 
   return (
     <div
-      className={`guardian-col flex w-[48%] flex-col gap-5 max-md:w-full ${direction === "down" ? "guardian-col-down" : "guardian-col-up max-md:hidden"}`}
+      className="relative h-[520px] touch-pan-y overflow-hidden rounded-[20px] max-md:h-[380px]"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={(event) => {
+        touchStartX.current = event.touches[0]?.clientX ?? null;
+        setPaused(true);
+      }}
+      onTouchEnd={(event) => {
+        const start = touchStartX.current;
+        touchStartX.current = null;
+        const end = event.changedTouches[0]?.clientX;
+        if (start != null && end != null) {
+          const delta = end - start;
+          if (Math.abs(delta) >= SWIPE_PX) step(delta < 0 ? 1 : -1);
+        }
+        setPaused(false);
+      }}
+      onTouchCancel={() => {
+        touchStartX.current = null;
+        setPaused(false);
+      }}
     >
-      {frames.map((image, index) => {
-        const copy = index >= images.length;
-        return (
-          <div key={`${direction}-${copy ? "dup-" : ""}${image.src}`} className={`${frame} ${copy ? "guardian-col-dup" : ""}`}>
-            <img src={image.src} alt={copy ? "" : image.alt} className="h-full w-full object-cover" />
-          </div>
-        );
-      })}
+      {slides.map((slide, slideIndex) => (
+        <img
+          key={slide.src}
+          src={slide.src}
+          alt={slideIndex === index ? slide.alt : ""}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+            slideIndex === index ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
+      <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+        {slides.map((slide, slideIndex) => (
+          <button
+            key={slide.src}
+            type="button"
+            aria-label={`Show photo ${slideIndex + 1}`}
+            aria-current={slideIndex === index ? "true" : undefined}
+            className={`h-2.5 w-2.5 rounded-full ${slideIndex === index ? "bg-white" : "bg-white/45"}`}
+            onClick={() => setIndex(slideIndex)}
+          />
+        ))}
+      </div>
     </div>
   );
 }
@@ -75,15 +106,7 @@ export function GuardianSection() {
               </a>
             </div>
           </div>
-
-          <div className="relative h-[640px] overflow-hidden max-md:h-[460px]">
-            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-linear-to-b from-paper to-transparent" />
-            <div className="flex items-start justify-between">
-              <GalleryColumn images={columnOne} direction="down" />
-              <GalleryColumn images={columnTwo} direction="up" />
-            </div>
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-linear-to-t from-paper to-transparent" />
-          </div>
+          <GuardianSlideshow />
         </div>
       </div>
     </section>

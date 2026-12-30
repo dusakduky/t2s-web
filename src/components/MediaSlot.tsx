@@ -1,6 +1,6 @@
 type MediaSlotProps = {
   slot: string;
-  ratio: "4 / 3" | "3 / 2" | "4 / 5" | "9 / 16" | "1 / 1" | "16 / 9";
+  ratio: "4 / 3" | "3 / 2" | "4 / 5" | "3 / 4" | "9 / 16" | "1 / 1" | "16 / 9";
   tone?: "navy" | "sand" | "gold";
   framed?: boolean;
   src?: string;

@@ -33,6 +33,16 @@ body:has(form:focus-within) .mobile-bar {
   display: none;
 }
 
+@media (width < 48rem) {
+  .cookie-banner {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  body:has(.t2s-quote) .cookie-banner {
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
 .slider-clip {
   overflow: clip;
   margin-block: -2.5rem;
@@ -57,10 +67,26 @@ body:has(form:focus-within) .mobile-bar {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   border-radius: 20px;
+  transform: rotateY(0deg);
+  transform-style: flat;
+  /* Safari on iOS can ignore backface-visibility, so swap faces explicitly at the halfway point. */
+  transition: opacity 0s linear 0.175s;
 }
 
 .flip-back {
   transform: rotateY(180deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flip-inner.is-flipped .flip-face {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flip-inner.is-flipped .flip-back {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 @media (min-width: 768px) {
@@ -81,32 +107,6 @@ body:has(form:focus-within) .mobile-bar {
 .hero-marquee {
   width: max-content;
   animation: hero-marquee 42s linear infinite;
-}
-
-@keyframes guardian-down {
-  from {
-    transform: translateY(-50%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-@keyframes guardian-up {
-  from {
-    transform: translateY(-50%);
-  }
-  to {
-    transform: translateY(-100%);
-  }
-}
-
-.guardian-col-down {
-  animation: guardian-down 46s linear infinite;
-}
-
-.guardian-col-up {
-  animation: guardian-up 46s linear infinite;
 }
 
 .t2s-error {
@@ -182,6 +182,12 @@ body:has(form:focus-within) .mobile-bar {
   position: relative;
 }
 
+@media (min-width: 768px) {
+  .steps-rail > article {
+    margin-top: 36px;
+  }
+}
+
 .steps-rail::before {
   content: "";
   position: absolute;
@@ -235,7 +241,8 @@ body:has(form:focus-within) .mobile-bar {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flip-inner {
+  .flip-inner,
+  .flip-face {
     transition: none;
   }
 
@@ -244,16 +251,6 @@ body:has(form:focus-within) .mobile-bar {
   }
 
   .hero-marquee-dup {
-    display: none;
-  }
-
-  .guardian-col-down,
-  .guardian-col-up {
-    animation: none;
-    transform: none;
-  }
-
-  .guardian-col-dup {
     display: none;
   }
 

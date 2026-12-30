@@ -15,62 +15,65 @@ import {
 } from "../content/home";
 import { featuredGuides } from "../content/hub";
 import { applySeo } from "../lib/seo";
-import { actions, btnGhost, btnGhostLight, btnGold, btnNavy, heading, lede, section, wrap } from "../lib/ui";
+import { actions, btnGhost, btnGhostLight, btnGold, btnNavy, heading, kicker, lede, section, wrap } from "../lib/ui";
 import { DestinationsSection } from "./DestinationsSection";
 import { FaqSection } from "./FaqSection";
 import { GuideCard } from "./GuideCard";
 import { GuardianSection } from "./GuardianSection";
 import { MediaSlot } from "./MediaSlot";
 import { PackagesSection } from "./PackagesSection";
+import { InstagramSection } from "./InstagramSection";
+import { ReviewsSection } from "./ReviewsSection";
 import { ServicesSlider } from "./ServicesSlider";
 
 const heroCard = "w-[calc((100vw-1rem)/1.5)] md:w-[calc((100vw-3.75rem)/4)]";
 
 const heroPhotos = [
   {
-    src: "/images/barcelona-street-wide.jpg",
-    alt: "A student with a suitcase on a quiet Barcelona street",
+    src: "/images/hero-friends.jpg",
+    alt: "A group of students laughing together on campus",
     slot: "homepage-hero-1",
     tone: "sand" as const,
   },
   {
-    src: "/images/student-room-wide.jpg",
-    alt: "A sunlit student room with a suitcase by the window",
+    src: "/images/hero-campus.jpg",
+    alt: "Three students comparing notes outside a university building",
     slot: "homepage-hero-2",
     tone: "navy" as const,
   },
   {
-    src: "/images/story-window.jpg",
-    alt: "A tall sunlit window in a Barcelona student apartment",
-    slot: "homepage-hero-story-2",
-    tone: "sand" as const,
-  },
-  {
-    src: "/images/madrid-elegance.jpg",
-    alt: "A woman in a light coat on a sunlit Madrid street",
+    src: "/images/hero-study.jpg",
+    alt: "Students studying together around a table",
     slot: "homepage-hero-3",
-    tone: "gold" as const,
-    position: "center 32%",
-  },
-  {
-    src: "/images/story-arrival.jpg",
-    alt: "A student beside a suitcase at a Barcelona balcony",
-    slot: "homepage-hero-story-3",
-    tone: "navy" as const,
-    position: "center 40%",
-  },
-  {
-    src: "/images/barcelona-apartment-wide.jpg",
-    alt: "A student unpacking in a sunlit Barcelona apartment",
-    slot: "homepage-hero-4",
     tone: "sand" as const,
   },
   {
-    src: "/images/park-guell.jpg",
-    alt: "A crowded path at Park Güell in Barcelona",
+    src: "/images/hero-map.jpg",
+    alt: "A student with a city map sitting on stone steps",
+    slot: "homepage-hero-4",
+    tone: "gold" as const,
+    position: "42% center",
+  },
+  {
+    src: "/images/hero-gran-via.jpg",
+    alt: "Gran Vía in Madrid at sunset with the Metropolis building",
     slot: "homepage-hero-5",
     tone: "navy" as const,
-    position: "center 42%",
+    position: "72% center",
+  },
+  {
+    src: "/images/hero-window.jpg",
+    alt: "A student reading by a sunlit apartment window",
+    slot: "homepage-hero-6",
+    tone: "sand" as const,
+    position: "62% center",
+  },
+  {
+    src: "/images/hero-museum.jpg",
+    alt: "A historic European palace and garden on a sunny day",
+    slot: "homepage-hero-7",
+    tone: "gold" as const,
+    position: "68% center",
   },
 ];
 
@@ -106,17 +109,21 @@ function HeroStrip() {
   );
 }
 
+const stepsHighlight = "simple steps";
+
 export function HomePage() {
   useEffect(() => {
     applySeo(homeSeo);
   }, []);
 
+  const stepsLead = stepsIntro.replace(new RegExp(`\\s+${stepsHighlight}\\.?$`), "");
+
   return (
     <main id="t2s-content" tabIndex={-1}>
       <section className="overflow-hidden bg-paper pt-24 max-md:pt-16">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <p className="mb-6 text-[12px] leading-snug font-bold tracking-[0.22em] text-ink uppercase">{hero.label}</p>
-          <h1 className="mx-auto max-w-[12ch] font-serif text-[clamp(48px,7vw,84px)] leading-[0.98] font-normal">
+        <div className="mx-auto px-6 text-center">
+          <p className={kicker}>{hero.label}</p>
+          <h1 className="mx-auto whitespace-pre-line font-serif text-[clamp(48px,7vw,84px)] leading-[0.98] font-normal">
             {hero.title}
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed">{hero.text}</p>
@@ -145,18 +152,18 @@ export function HomePage() {
           <p className="mb-6 text-[11px] font-semibold tracking-[0.22em] text-white/55 uppercase">
             {stepsLabel}
           </p>
-          <h2 className="text-[clamp(32px,4vw,48px)] leading-[1.15] font-medium tracking-[-0.03em] text-white/45">
-            {stepsIntro.replace(/simple steps\.$/, "")}
-            <span className="text-white whitespace-nowrap">simple steps.</span>
+          <h2 className="text-[clamp(32px,4vw,48px)] leading-[1.15] font-medium tracking-[-0.03em]">
+            <span className="block text-white/45 max-md:inline">{stepsLead}</span>{" "}
+            <span className="block text-white max-md:inline">{stepsHighlight}</span>
           </h2>
           <div className="steps-rail mt-16 grid grid-cols-3 gap-x-14 max-md:mt-12 max-md:grid-cols-1 max-md:gap-y-10">
             {steps.map((step) => (
               <article className="relative" key={step.n}>
                 <span
-                  className="absolute top-[5px] left-0 size-2.5 -translate-y-1/2 rounded-full border border-white/55 bg-ink max-md:hidden"
+                  className="absolute -top-[31px] left-0 size-2.5 -translate-y-1/2 rounded-full border border-white/55 bg-ink max-md:hidden"
                   aria-hidden="true"
                 />
-                <p className="pt-12 text-[clamp(44px,4.6vw,64px)] leading-none font-medium tracking-[-0.04em] text-white/40 max-md:pt-0">
+                <p className="text-[clamp(44px,4.6vw,64px)] leading-none font-medium tracking-[-0.04em] text-white/40">
                   {step.n}
                 </p>
                 <h3 className="mt-5 text-[clamp(26px,2.2vw,32px)] leading-none font-semibold tracking-[-0.02em] text-white">
@@ -176,11 +183,11 @@ export function HomePage() {
       <section className={section}>
         <div className={wrap}>
           <div className="grid grid-cols-2 items-center gap-x-16 gap-y-12 max-desk:grid-cols-1">
-            <div className="relative h-[640px] overflow-hidden rounded-[20px] max-desk:order-2 max-md:h-[460px]">
+            <div className="relative h-[520px] overflow-hidden rounded-[20px] max-desk:order-2 max-md:h-[380px]">
               <img
-                src="/images/madrid-campus.jpg?v=2"
-                alt="A student and parent in a meeting at a student services desk"
-                className="h-full w-full object-cover"
+                src="/images/hero-museum.jpg"
+                alt="A historic campus building and garden on a sunny day"
+                className="h-full w-full object-cover object-[68%_center]"
               />
             </div>
             <div className="max-w-[36rem] max-desk:order-1">
@@ -211,10 +218,10 @@ export function HomePage() {
             {reasons.map((reason) => (
               <article className="relative" key={reason.title}>
                 <span
-                  className="absolute top-[5px] left-0 size-2.5 -translate-y-1/2 rounded-full border border-white/55 bg-ink max-md:hidden"
+                  className="absolute -top-[31px] left-0 size-2.5 -translate-y-1/2 rounded-full border border-white/55 bg-ink max-md:hidden"
                   aria-hidden="true"
                 />
-                <div className="pt-12 text-white/40 max-md:pt-0" aria-hidden="true">
+                <div className="text-white/40" aria-hidden="true">
                   <WhyIcon name={reason.icon} />
                 </div>
                 <h3 className="mt-5 text-[clamp(26px,2.2vw,32px)] leading-none font-semibold tracking-[-0.02em] text-white">
@@ -226,6 +233,8 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <ReviewsSection />
 
       <section className={`${section} bg-sand`} data-t2s-guides>
         <div className={wrap}>
@@ -243,6 +252,8 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <InstagramSection />
 
       <FaqSection />
 
@@ -273,7 +284,7 @@ export function HomePage() {
 }
 
 function WhyIcon({ name }: { name: "people" | "layers" | "document" }) {
-  const className = "size-[clamp(44px,4.6vw,64px)]";
+  const className = "size-[clamp(32px,3.2vw,44px)]";
   if (name === "people") {
     return (
       <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">

@@ -42,7 +42,7 @@ export const packagesIndexSeo: Seo = {
 
 export const packagesIndex = {
   label: "Packages",
-  title: "Choose your level of support.",
+  title: "Choose your level of support",
   intro:
     "Start with what you’ve already arranged. If you have housing, compare the arrival and paperwork options. If you still need a home, start with Premium Relocation.",
   note: feesNote,
